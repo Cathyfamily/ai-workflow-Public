@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f7fb">
+<meta name="theme-color" content="#F1EFEB">
 <title>AI 工作流儀表板</title>
 <style>
-:root{color-scheme:light;--ink:#182230;--muted:#667085;--line:#e6eaf0;--panel:#fff;--bg:#f5f7fb;--blue:#2563eb;--green:#16835d;--amber:#a66a12;--gray:#667085;--purple:#7c3aed}
+:root{color-scheme:light;--ink:#4D4A46;--muted:#858078;--line:#DDD8D0;--panel:#FAF9F6;--bg:#F1EFEB;--blue:#8299A2;--green:#84998B;--amber:#AD9276;--gray:#858078;--purple:#A292A1}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
 main{width:min(1040px,calc(100% - 32px));margin:48px auto}header{margin-bottom:28px}h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.03em;margin:0 0 8px}.sub{color:var(--muted);margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.stat,.workflow{background:var(--panel);border:1px solid var(--line);border-radius:16px}.stat{padding:18px}.stat span{display:block;color:var(--muted);font-size:14px}.stat strong{display:block;font-size:30px;margin-top:4px}
 .section-title{font-size:18px;margin:30px 0 12px}.workflows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.workflow{padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.code{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.04em}
-h2{font-size:18px;margin:8px 0 4px}.group{font-size:13px;color:var(--muted)}.desc{font-size:14px;color:var(--muted);margin:12px 0 0}.status{font-size:12px;font-weight:650;padding:5px 10px;border-radius:99px;white-space:nowrap;background:#eef2f6;color:var(--gray)}.status.active{background:#e8f5ef;color:var(--green)}.status.paused{background:#fff4df;color:var(--amber)}.status.planned{background:#edf2ff;color:var(--blue)}
-.learning-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.learning-item{border-radius:12px;padding:12px 14px;border:1px solid}.learning-item strong{display:block;font-size:14px}.learning-item p{margin:4px 0 0;font-size:13px;color:var(--muted)}.learning-item.personal{background:#eff6ff;border-color:#bfdbfe}.learning-item.personal strong{color:#1d4ed8}.learning-item.child{background:#f5f3ff;border-color:#ddd6fe}.learning-item.child strong{color:#6d28d9}
+h2{font-size:18px;margin:8px 0 4px}.group{font-size:13px;color:var(--muted)}.desc{font-size:14px;color:var(--muted);margin:12px 0 0}.status{font-size:12px;font-weight:650;padding:5px 10px;border-radius:99px;white-space:nowrap;background:#eef2f6;color:var(--gray)}.status.active{background:#E7EDE8;color:#647D6D}.status.paused{background:#F0E9E0;color:#92785D}.status.planned{background:#E8ECEE;color:#687F88}
+.learning-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.learning-item{border-radius:12px;padding:12px 14px;border:1px solid}.learning-item strong{display:block;font-size:14px}.learning-item p{margin:4px 0 0;font-size:13px;color:var(--muted)}.learning-item.personal{background:#E8ECEC;border-color:#C8D2D2}.learning-item.personal strong{color:#687F88}.learning-item.child{background:#EEE9ED;border-color:#D6CAD4}.learning-item.child strong{color:#897687}
 footer{margin:28px 0 0;color:var(--muted);font-size:12px;text-align:center}@media(max-width:680px){main{margin:28px auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px}.stat strong{font-size:26px}.workflows{grid-template-columns:1fr}.workflow{padding:17px}.learning-split{grid-template-columns:1fr}}
 </style>
 </head>
