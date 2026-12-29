@@ -1,34 +1,40 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F1EFEB">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 工作流儀表板</title>
 <style>
-:root{color-scheme:light;--ink:#4D4A46;--muted:#858078;--line:#DDD8D0;--panel:#FAF9F6;--bg:#F1EFEB;--blue:#8299A2;--green:#84998B;--amber:#AD9276;--gray:#858078;--purple:#A292A1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-main{width:min(1040px,calc(100% - 32px));margin:48px auto}header{margin-bottom:28px}h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.03em;margin:0 0 8px}.sub{color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.stat,.workflow{background:var(--panel);border:1px solid var(--line);border-radius:16px}.stat{padding:18px}.stat span{display:block;color:var(--muted);font-size:14px}.stat strong{display:block;font-size:30px;margin-top:4px}
-.section-title{font-size:18px;margin:30px 0 12px}.workflows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.workflow{padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.code{font-size:13px;color:var(--muted);font-weight:650;letter-spacing:.04em}
-h2{font-size:18px;margin:8px 0 4px}.group{font-size:13px;color:var(--muted)}.desc{font-size:14px;color:var(--muted);margin:12px 0 0}.status{font-size:12px;font-weight:650;padding:5px 10px;border-radius:99px;white-space:nowrap;background:#eef2f6;color:var(--gray)}.status.active{background:#E7EDE8;color:#647D6D}.status.paused{background:#F0E9E0;color:#92785D}.status.planned{background:#E8ECEE;color:#687F88}
-.learning-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.learning-item{border-radius:12px;padding:12px 14px;border:1px solid}.learning-item strong{display:block;font-size:14px}.learning-item p{margin:4px 0 0;font-size:13px;color:var(--muted)}.learning-item.personal{background:#E8ECEC;border-color:#C8D2D2}.learning-item.personal strong{color:#687F88}.learning-item.child{background:#EEE9ED;border-color:#D6CAD4}.learning-item.child strong{color:#897687}
-footer{margin:28px 0 0;color:var(--muted);font-size:12px;text-align:center}@media(max-width:680px){main{margin:28px auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px}.stat strong{font-size:26px}.workflows{grid-template-columns:1fr}.workflow{padding:17px}.learning-split{grid-template-columns:1fr}}
-</style>
-</head>
-<body><main>
-<header><h1>AI 工作流儀表板</h1><p class="sub">集中查看工作流目前狀態與整體概況</p></header>
-<section class="stats" aria-label="工作流統計">
-<div class="stat"><span>工作流總數</span><strong>5</strong></div><div class="stat"><span>進行中</span><strong>2</strong></div><div class="stat"><span>規劃中</span><strong>2</strong></div><div class="stat"><span>暫停</span><strong>1</strong></div>
-</section>
-<h2 class="section-title">工作流列表</h2><section class="workflows">
-<article class="workflow"><div class="top"><span class="code">WF-001</span><span class="status paused">暫停</span></div><h2>個人資訊管理</h2><div class="group">A｜個人生活與智慧管理</div><p class="desc">個人資訊與日常管理流程。</p></article>
-<article class="workflow"><div class="top"><span class="code">WF-002</span><span class="status active">進行中</span></div><h2>學習規劃</h2><div class="group">B｜家庭與成長</div><div class="learning-split" aria-label="學習規劃分類">
-<div class="learning-item personal"><strong>🔵 我的學習</strong><p>AI 應用規劃師備考與個人技能成長，報名與考試提醒已設定。</p></div>
-<div class="learning-item child"><strong>🟣 小朋友的學習</strong><p>學習目標、課程安排與能力培養。</p></div>
-</div></article>
-<article class="workflow"><div class="top"><span class="code">WF-003</span><span class="status planned">規劃中</span></div><h2>旅遊規劃</h2><div class="group">C｜旅遊與休閒規劃</div><p class="desc">旅程資訊整理與行程規劃流程。</p></article>
-<article class="workflow"><div class="top"><span class="code">WF-004</span><span class="status active">進行中</span></div><h2>AI 工作流管理</h2><div class="group">E｜AI 工具與自動化</div><p class="desc">靜態工作流狀態儀表板維護與更新。</p></article>
-<article class="workflow"><div class="top"><span class="code">WF-005</span><span class="status planned">規劃中</span></div><h2>旅遊規劃</h2><div class="group">C｜旅遊與休閒規劃</div><p class="desc">旅程每日行程整理與提醒同步。</p></article>
-</section><footer>公開摘要版｜不包含私人對話、文件連結或個人識別資訊。狀態以最近一次人工更新為準。</footer>
+:root{--ink:#263238;--muted:#607080;--bg:#FFF8EE;--card:#FFFFFF;--line:#FFE0B2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#FFF8EE,#E3F2FD);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{width:min(1040px,calc(100% - 32px));margin:40px auto}h1{font-size:34px;margin:0 0 6px}.sub{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}.stat span{color:var(--muted);font-size:14px}.stat strong{display:block;font-size:30px}
+.section{margin:28px 0}.section h2{font-size:20px;margin:0 0 12px;padding:8px 14px;border-radius:12px;color:#fff}
+.sA h2{background:#42A5F5}.sB h2{background:#AB47BC}.sC h2{background:#FF7043}.sE h2{background:#26A69A}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--card);border:1px solid #ECEFF1;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.top{display:flex;justify-content:space-between;align-items:center}.code{font-size:13px;color:var(--muted);font-weight:700}
+.badge{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}.active{background:#E8F5E9;color:#2E7D32}.planned{background:#FFF3E0;color:#E65100}.paused{background:#ECEFF1;color:#546E7A}
+.card h3{margin:8px 0 4px;font-size:19px}.desc{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.bar{height:12px;background:#ECEFF1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px}
+.pct{font-size:13px;color:var(--muted);margin-top:6px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:28px 0}
+@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><h1>🌈 AI 工作流儀表板</h1><p class="sub">依分類查看每個工作流的名稱、狀態與進度</p></header>
+<section class="stats"><div class="stat"><span>工作流總數</span><strong>5</strong></div><div class="stat"><span>進行中</span><strong>2</strong></div><div class="stat"><span>規劃中</span><strong>2</strong></div><div class="stat"><span>暫停</span><strong>1</strong></div></section>
+
+<section class="section sA"><h2>A｜個人生活與智慧管理</h2><div class="grid">
+<article class="card"><div class="top"><span class="code">WF-001</span><span class="badge paused">⏸ 暫停</span></div><h3>Gmail AI 智慧整理</h3><p class="desc">郵件分類標籤與自動化整理，待額度恢復後繼續。</p><div class="bar"><div class="fill" style="width:70%;background:#42A5F5"></div></div><div class="pct">進度 70%</div></article>
+</div></section>
+
+<section class="section sB"><h2>B｜家庭與成長</h2><div class="grid">
+<article class="card"><div class="top"><span class="code">WF-002</span><span class="badge active">▶ 進行中</span></div><h3>學習規劃（我的 iPAS 備考＋小朋友複習）</h3><p class="desc">AI 應用規劃師備考與國語期末複習，每日提醒進行中。</p><div class="bar"><div class="fill" style="width:40%;background:#AB47BC"></div></div><div class="pct">進度 40%</div></article>
+</div></section>
+
+<section class="section sC"><h2>C｜旅遊與休閒規劃</h2><div class="grid">
+<article class="card"><div class="top"><span class="code">WF-003</span><span class="badge planned">🧭 規劃中</span></div><h3>🇭🇰 香港迪士尼三天兩夜</h3><p class="desc">航班住宿門票已定，玩法餐飲與提醒同步完成。</p><div class="bar"><div class="fill" style="width:85%;background:#FF7043"></div></div><div class="pct">進度 85%</div></article>
+<article class="card"><div class="top"><span class="code">WF-005</span><span class="badge planned">🧭 規劃中</span></div><h3>🇯🇵 東京七天六夜</h3><p class="desc">航班住宿迪士尼已排，每日行程與地圖連結同步中，市區行程待規劃。</p><div class="bar"><div class="fill" style="width:55%;background:#FFA726"></div></div><div class="pct">進度 55%</div></article>
+</div></section>
+
+<section class="section sE"><h2>E｜AI 工具與自動化</h2><div class="grid">
+<article class="card"><div class="top"><span class="code">WF-004</span><span class="badge active">▶ 進行中</span></div><h3>AI 工作流管理儀表板</h3><p class="desc">本儀表板維護與狀態更新。</p><div class="bar"><div class="fill" style="width:90%;background:#26A69A"></div></div><div class="pct">進度 90%</div></article>
+</div></section>
+<footer>公開摘要版｜狀態與進度以最近一次人工更新為準。</footer>
 </main></body></html>
