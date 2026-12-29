@@ -7,7 +7,7 @@
 main{width:min(1040px,calc(100% - 32px));margin:40px auto}h1{font-size:34px;margin:0 0 6px}.sub{color:var(--muted);margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}.stat span{color:var(--muted);font-size:14px}.stat strong{display:block;font-size:30px}
 .section{margin:28px 0}.section h2{font-size:20px;margin:0 0 12px;padding:8px 14px;border-radius:12px;color:#fff}
-.sA h2{background:#42A5F5}.sB h2{background:#AB47BC}.sC h2{background:#FF7043}.sE h2{background:#26A69A}
+.sA h2{background:#42A5F5}.sB h2{background:#AB47BC}.sC h2{background:#FF7043}.sD h2{background:#5C6BC0}.sE h2{background:#26A69A}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--card);border:1px solid #ECEFF1;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .top{display:flex;justify-content:space-between;align-items:center}.code{font-size:13px;color:var(--muted);font-weight:700}
 .badge{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}.active{background:#E8F5E9;color:#2E7D32}.planned{background:#FFF3E0;color:#E65100}.paused{background:#ECEFF1;color:#546E7A}
@@ -18,19 +18,23 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:28px 0}
 @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <header><h1>🌈 AI 工作流儀表板</h1><p class="sub">依分類查看每個工作流的名稱、狀態與進度</p></header>
-<section class="stats"><div class="stat"><span>工作流總數</span><strong>5</strong></div><div class="stat"><span>進行中</span><strong>2</strong></div><div class="stat"><span>規劃中</span><strong>2</strong></div><div class="stat"><span>暫停</span><strong>1</strong></div></section>
+<section class="stats"><div class="stat"><span>工作流總數</span><strong>5</strong></div><div class="stat"><span>進行中</span><strong>3</strong></div><div class="stat"><span>規劃中</span><strong>2</strong></div><div class="stat"><span>暫停</span><strong>1</strong></div></section>
 
 <section class="section sA"><h2>A｜個人生活與智慧管理</h2><div class="grid">
 <article class="card"><div class="top"><span class="code">WF-001</span><span class="badge paused">⏸ 暫停</span></div><h3>Gmail AI 智慧整理</h3><p class="desc">郵件分類標籤與自動化整理，待額度恢復後繼續。</p><div class="bar"><div class="fill" style="width:70%;background:#42A5F5"></div></div><div class="pct">進度 70%</div></article>
 </div></section>
 
 <section class="section sB"><h2>B｜家庭與成長</h2><div class="grid">
-<article class="card"><div class="top"><span class="code">WF-002</span><span class="badge active">▶ 進行中</span></div><h3>學習規劃（我的 iPAS 備考＋小朋友複習）</h3><p class="desc">AI 應用規劃師備考與國語期末複習，每日提醒進行中。</p><div class="bar"><div class="fill" style="width:40%;background:#AB47BC"></div></div><div class="pct">進度 40%</div></article>
+<article class="card"><div class="top"><span class="code">WF-002</span><span class="badge active">▶ 進行中</span></div><h3>📚 小朋友學習規劃</h3><p class="desc">國語期末複習與閱讀學習習慣，每日提醒進行中。</p><div class="bar"><div class="fill" style="width:45%;background:#AB47BC"></div></div><div class="pct">進度 45%</div></article>
 </div></section>
 
 <section class="section sC"><h2>C｜旅遊與休閒規劃</h2><div class="grid">
 <article class="card"><div class="top"><span class="code">WF-003</span><span class="badge planned">🧭 規劃中</span></div><h3>🇭🇰 香港迪士尼三天兩夜</h3><p class="desc">航班住宿門票已定，玩法餐飲與提醒同步完成。</p><div class="bar"><div class="fill" style="width:85%;background:#FF7043"></div></div><div class="pct">進度 85%</div></article>
 <article class="card"><div class="top"><span class="code">WF-005</span><span class="badge planned">🧭 規劃中</span></div><h3>🇯🇵 東京七天六夜</h3><p class="desc">航班住宿迪士尼已排，每日行程與地圖連結同步中，市區行程待規劃。</p><div class="bar"><div class="fill" style="width:55%;background:#FFA726"></div></div><div class="pct">進度 55%</div></article>
+</div></section>
+
+<section class="section sD"><h2>D｜工作與專業成長</h2><div class="grid">
+<article class="card"><div class="top"><span class="code">個人學習</span><span class="badge active">▶ 進行中</span></div><h3>🎓 我的 iPAS AI 應用規劃師備考</h3><p class="desc">初級備考計劃、報名繳費與考試提醒已設定。</p><div class="bar"><div class="fill" style="width:35%;background:#5C6BC0"></div></div><div class="pct">進度 35%</div></article>
 </div></section>
 
 <section class="section sE"><h2>E｜AI 工具與自動化</h2><div class="grid">
