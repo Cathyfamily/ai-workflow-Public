@@ -11,11 +11,11 @@
       color: #222;
       margin: 0;
       padding: 24px 16px;
-      line-height: 2.5;
-      letter-spacing: 0.08em;
+      line-height: 2.3;
+      letter-spacing: 0.06em;
     }
     .container {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
     }
     header {
@@ -28,9 +28,12 @@
     }
     h1 {
       margin: 0 0 12px 0;
-      font-size: 2rem;
+      font-size: 1.9rem;
       color: #111;
-      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
     .subtitle {
       font-size: 1.05rem;
@@ -58,51 +61,56 @@
     }
     h2 {
       margin: 0 0 16px 0;
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #111;
       border-bottom: 1px solid #eee;
       padding-bottom: 10px;
-      line-height: 1.9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
     }
     ul {
       margin: 0;
-      padding-left: 22px;
+      padding-left: 20px;
     }
     li {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-size: 1.15rem;
     }
 
-    /* 修正：注音在字右邊、無括弧、聲調靠右置中、拉開字距 */
-    ruby.z {
-      ruby-position: under;
-      ruby-align: center;
-      display: inline-ruby;
-      margin-right: 0.45em;
-    }
-    ruby.z rt {
-      display: inline-block;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      ruby-align: center;
-      font-size: 0.5em;
-      line-height: 1.15;
-      color: #444;
-      margin-left: 0.18em;
-      text-align: center;
+    /* 字＋右側注音（聲調固定在注音右側置中） */
+    .w {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 0.42em;
       vertical-align: middle;
+    }
+    .bpmf {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      margin-left: 0.14em;
+      font-size: 0.5em;
+      line-height: 1.05;
+      color: #444;
       user-select: none;
     }
-    /* 針對部分瀏覽器對 rt 內聲調符號的置中補強 */
-    ruby.z rt::first-line {
-      text-align: center;
+    .sy {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: -0.05em;
     }
-
-    body.hide-zhuyin rt {
+    .tn {
+      align-self: center;
+      margin-left: 0.08em;
+      font-weight: 600;
+    }
+    body.hide-zhuyin .bpmf {
       display: none;
     }
-    body.hide-zhuyin ruby.z {
-      margin-right: 0.08em;
+    body.hide-zhuyin .w {
+      margin-right: 0.06em;
     }
   </style>
 </head>
@@ -110,7 +118,15 @@
   <div class="container">
     <header>
       <h1>
-        <ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby><ruby class="z">迪<rt>ㄉㄧˊ</rt></ruby><ruby class="z">士<rt>ㄕˋ</rt></ruby><ruby class="z">尼<rt>ㄋㄧˊ</rt></ruby><ruby class="z">三<rt>ㄙㄢ</rt></ruby><ruby class="z">天<rt>ㄊㄧㄢ</rt></ruby><ruby class="z">兩<rt>ㄌㄧㄤˇ</rt></ruby><ruby class="z">夜<rt>ㄧㄝˋ</rt></ruby>
+        <span class="w">香<span class="bpmf"><span class="sy">ㄒㄧㄤ</span></span></span>
+        <span class="w">港<span class="bpmf"><span class="sy">ㄍㄤ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">迪<span class="bpmf"><span class="sy">ㄉㄧ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">士<span class="bpmf"><span class="sy">ㄕ</span><span class="tn">ˋ</span></span></span>
+        <span class="w">尼<span class="bpmf"><span class="sy">ㄋㄧ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">三<span class="bpmf"><span class="sy">ㄙㄢ</span></span></span>
+        <span class="w">天<span class="bpmf"><span class="sy">ㄊㄧㄢ</span></span></span>
+        <span class="w">兩<span class="bpmf"><span class="sy">ㄌㄧㄤ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">夜<span class="bpmf"><span class="sy">ㄧㄝ</span><span class="tn">ˋ</span></span></span>
       </h1>
       <div class="subtitle">2027/01/15（五）～ 01/17（日）</div>
       <button class="toggle-btn" onclick="document.body.classList.toggle('hide-zhuyin')">
@@ -120,25 +136,208 @@
 
     <div class="card">
       <h2>
-        <ruby class="z">基<rt>ㄐㄧ</rt></ruby><ruby class="z">本<rt>ㄅㄣˇ</rt></ruby><ruby class="z">資<rt>ㄗ</rt></ruby><ruby class="z">訊<rt>ㄒㄩㄣˋ</rt></ruby>
+        <span class="w">基<span class="bpmf"><span class="sy">ㄐㄧ</span></span></span>
+        <span class="w">本<span class="bpmf"><span class="sy">ㄅㄣ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">資<span class="bpmf"><span class="sy">ㄗ</span></span></span>
+        <span class="w">訊<span class="bpmf"><span class="sy">ㄒㄩㄣ</span><span class="tn">ˋ</span></span></span>
       </h2>
       <ul>
-        <li><ruby class="z">去<rt>ㄑㄩˋ</rt></ruby><ruby class="z">程<rt>ㄔㄥˊ</rt></ruby>：UO109（1/15 18:50–20:40）</li>
-        <li><ruby class="z">回<rt>ㄏㄨㄟˊ</rt></ruby><ruby class="z">程<rt>ㄔㄥˊ</rt></ruby>：UO182（1/17 18:15–19:50）</li>
-        <li><ruby class="z">住<rt>ㄓㄨˋ</rt></ruby><ruby class="z">宿<rt>ㄙㄨˋ</rt></ruby>：<ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby><ruby class="z">銀<rt>ㄧㄣˊ</rt></ruby><ruby class="z">樾<rt>ㄩㄝˋ</rt></ruby><ruby class="z">美<rt>ㄇㄟˇ</rt></ruby><ruby class="z">憬<rt>ㄐㄧㄥˇ</rt></ruby><ruby class="z">閣<rt>ㄍㄜˊ</rt></ruby>（<ruby class="z">東<rt>ㄉㄨㄥ</rt></ruby><ruby class="z">涌<rt>ㄔㄨㄥ</rt></ruby><ruby class="z">東<rt>ㄉㄨㄥ</rt></ruby><ruby class="z">薈<rt>ㄏㄨㄟˋ</rt></ruby><ruby class="z">城<rt>ㄔㄥˊ</rt></ruby>）</li>
+        <li>
+          <span class="w">去<span class="bpmf"><span class="sy">ㄑㄩ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">程<span class="bpmf"><span class="sy">ㄔㄥ</span><span class="tn">ˊ</span></span></span>：UO109（1/15 18:50–20:40）
+        </li>
+        <li>
+          <span class="w">回<span class="bpmf"><span class="sy">ㄏㄨㄟ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">程<span class="bpmf"><span class="sy">ㄔㄥ</span><span class="tn">ˊ</span></span></span>：UO182（1/17 18:15–19:50）
+        </li>
+        <li>
+          <span class="w">住<span class="bpmf"><span class="sy">ㄓㄨ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">宿<span class="bpmf"><span class="sy">ㄙㄨ</span><span class="tn">ˋ</span></span></span>：
+          <span class="w">香<span class="bpmf"><span class="sy">ㄒㄧㄤ</span></span></span>
+          <span class="w">港<span class="bpmf"><span class="sy">ㄍㄤ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">銀<span class="bpmf"><span class="sy">ㄧㄣ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">樾<span class="bpmf"><span class="sy">ㄩㄝ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">美<span class="bpmf"><span class="sy">ㄇㄟ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">憬<span class="bpmf"><span class="sy">ㄐㄧㄥ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">閣<span class="bpmf"><span class="sy">ㄍㄜ</span><span class="tn">ˊ</span></span></span>
+          （<span class="w">東<span class="bpmf"><span class="sy">ㄉㄨㄥ</span></span></span>
+          <span class="w">涌<span class="bpmf"><span class="sy">ㄔㄨㄥ</span></span></span>
+          <span class="w">東<span class="bpmf"><span class="sy">ㄉㄨㄥ</span></span></span>
+          <span class="w">薈<span class="bpmf"><span class="sy">ㄏㄨㄟ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">城<span class="bpmf"><span class="sy">ㄔㄥ</span><span class="tn">ˊ</span></span></span>）
+        </li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>Day 1｜1/15（五）<ruby class="z">抵<rt>ㄉㄧˇ</rt></ruby><ruby class="z">達<rt>ㄉㄚˊ</rt></ruby><ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby></h2>
+      <h2>
+        Day 1｜1/15（五）
+        <span class="w">抵<span class="bpmf"><span class="sy">ㄉㄧ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">達<span class="bpmf"><span class="sy">ㄉㄚ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">香<span class="bpmf"><span class="sy">ㄒㄧㄤ</span></span></span>
+        <span class="w">港<span class="bpmf"><span class="sy">ㄍㄤ</span><span class="tn">ˇ</span></span></span>
+      </h2>
       <ul>
-        <li>18:50–20:40 <ruby class="z">搭<rt>ㄉㄚ</rt></ruby><ruby class="z">機<rt>ㄐㄧ</rt></ruby><ruby class="z">飛<rt>ㄈㄟ</rt></ruby><ruby class="z">往<rt>ㄨㄤˇ</rt></ruby><ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby></li>
-        <li>21:30–22:15 <ruby class="z">搭<rt>ㄉㄚ</rt></ruby><ruby class="z">計<rt>ㄐㄧˋ</rt></ruby><ruby class="z">程<rt>ㄔㄥˊ</rt></ruby><ruby class="z">車<rt>ㄔㄜ</rt></ruby><ruby class="z">回<rt>ㄏㄨㄟˊ</rt></ruby><ruby class="z">飯<rt>ㄈㄢˋ</rt></ruby><ruby class="z">店<rt>ㄉㄧㄢˋ</rt></ruby><ruby class="z">休<rt>ㄒㄧㄡ</rt></ruby><ruby class="z">息<rt>ㄒㄧˊ</rt></ruby></li>
+        <li>
+          18:50–20:40
+          <span class="w">搭<span class="bpmf"><span class="sy">ㄉㄚ</span></span></span>
+          <span class="w">機<span class="bpmf"><span class="sy">ㄐㄧ</span></span></span>
+          <span class="w">飛<span class="bpmf"><span class="sy">ㄈㄟ</span></span></span>
+          <span class="w">往<span class="bpmf"><span class="sy">ㄨㄤ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">香<span class="bpmf"><span class="sy">ㄒㄧㄤ</span></span></span>
+          <span class="w">港<span class="bpmf"><span class="sy">ㄍㄤ</span><span class="tn">ˇ</span></span></span>
+        </li>
+        <li>
+          21:30–22:15
+          <span class="w">搭<span class="bpmf"><span class="sy">ㄉㄚ</span></span></span>
+          <span class="w">計<span class="bpmf"><span class="sy">ㄐㄧ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">程<span class="bpmf"><span class="sy">ㄔㄥ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">車<span class="bpmf"><span class="sy">ㄔㄜ</span></span></span>
+          <span class="w">回<span class="bpmf"><span class="sy">ㄏㄨㄟ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">飯<span class="bpmf"><span class="sy">ㄈㄢ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">店<span class="bpmf"><span class="sy">ㄉㄧㄢ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">休<span class="bpmf"><span class="sy">ㄒㄧㄡ</span></span></span>
+          <span class="w">息<span class="bpmf"><span class="sy">ㄒㄧ</span><span class="tn">ˊ</span></span></span>
+        </li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>Day 2｜1/16（六）<ruby class="z">迪<rt>ㄉㄧˊ</rt></ruby><ruby class="z">士<rt>ㄕˋ</rt></ruby><ruby class="z">尼<rt>ㄋㄧˊ</rt></ruby><ruby class="z">玩<rt>ㄨㄢˊ</rt></ruby><ruby class="z">整<rt>ㄓㄥˇ</rt></ruby><ruby class="z">天<rt>ㄊㄧㄢ</rt></ruby></h2>
+      <h2>
+        Day 2｜1/16（六）
+        <span class="w">迪<span class="bpmf"><span class="sy">ㄉㄧ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">士<span class="bpmf"><span class="sy">ㄕ</span><span class="tn">ˋ</span></span></span>
+        <span class="w">尼<span class="bpmf"><span class="sy">ㄋㄧ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">玩<span class="bpmf"><span class="sy">ㄨㄢ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">整<span class="bpmf"><span class="sy">ㄓㄥ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">天<span class="bpmf"><span class="sy">ㄊㄧㄢ</span></span></span>
+      </h2>
       <ul>
-        <li><ruby class="z">早<rt>ㄗㄠˇ</rt></ruby><ruby class="z">上<rt>ㄕㄤˋ</rt></ruby>：<ruby class="z">東<rt>ㄉㄨㄥ</rt></ruby><ruby class="z">涌<rt>ㄔㄨㄥ</rt></ruby><ruby class="z">站<rt>ㄓㄢˋ</rt></ruby> → <ruby class="z">欣<rt>ㄒㄧㄣ</rt></ruby><ruby class="z">澳<rt>ㄠˋ</rt></ruby><ruby class="z">站<rt>ㄓㄢˋ</rt></ruby> → <ruby class="z">迪<rt>ㄉㄧˊ</rt></ruby><ruby class="z">士<rt>ㄕˋ</rt></ruby><ruby class="z">尼<rt>ㄋㄧˊ</rt></ruby><ruby class="z">站<rt>ㄓㄢˋ</rt></ruby></li>
-        <li><ruby class="z">上<rt>ㄕㄤˋ</rt></ruby><ruby class="z">午<rt>ㄨˇ</rt></ruby>：<ruby class="z">魔<rt>ㄇㄛˊ</rt></ruby><ruby class="z">雪<rt>ㄒㄩㄝˇ</rt></ruby><ruby class="z">奇<rt>ㄑㄧˊ</rt></ruby><ruby class="
+        <li>
+          <span class="w">早<span class="bpmf"><span class="sy">ㄗㄠ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">上<span class="bpmf"><span class="sy">ㄕㄤ</span><span class="tn">ˋ</span></span></span>：
+          <span class="w">東<span class="bpmf"><span class="sy">ㄉㄨㄥ</span></span></span>
+          <span class="w">涌<span class="bpmf"><span class="sy">ㄔㄨㄥ</span></span></span>
+          <span class="w">站<span class="bpmf"><span class="sy">ㄓㄢ</span><span class="tn">ˋ</span></span></span> →
+          <span class="w">欣<span class="bpmf"><span class="sy">ㄒㄧㄣ</span></span></span>
+          <span class="w">澳<span class="bpmf"><span class="sy">ㄠ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">站<span class="bpmf"><span class="sy">ㄓㄢ</span><span class="tn">ˋ</span></span></span> →
+          <span class="w">迪<span class="bpmf"><span class="sy">ㄉㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">士<span class="bpmf"><span class="sy">ㄕ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">尼<span class="bpmf"><span class="sy">ㄋㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">站<span class="bpmf"><span class="sy">ㄓㄢ</span><span class="tn">ˋ</span></span></span>
+        </li>
+        <li>
+          <span class="w">上<span class="bpmf"><span class="sy">ㄕㄤ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">午<span class="bpmf"><span class="sy">ㄨ</span><span class="tn">ˇ</span></span></span>：
+          <span class="w">魔<span class="bpmf"><span class="sy">ㄇㄛ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">雪<span class="bpmf"><span class="sy">ㄒㄩㄝ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">奇<span class="bpmf"><span class="sy">ㄑㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">緣<span class="bpmf"><span class="sy">ㄩㄢ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">世<span class="bpmf"><span class="sy">ㄕ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">界<span class="bpmf"><span class="sy">ㄐㄧㄝ</span><span class="tn">ˋ</span></span></span> →
+          <span class="w">反<span class="bpmf"><span class="sy">ㄈㄢ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">斗<span class="bpmf"><span class="sy">ㄉㄡ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">奇<span class="bpmf"><span class="sy">ㄑㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">兵<span class="bpmf"><span class="sy">ㄅㄧㄥ</span></span></span> →
+          <span class="w">迷<span class="bpmf"><span class="sy">ㄇㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">離<span class="bpmf"><span class="sy">ㄌㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">大<span class="bpmf"><span class="sy">ㄉㄚ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">宅<span class="bpmf"><span class="sy">ㄓㄞ</span><span class="tn">ˊ</span></span></span>
+        </li>
+        <li>
+          <span class="w">午<span class="bpmf"><span class="sy">ㄨ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">餐<span class="bpmf"><span class="sy">ㄘㄢ</span></span></span>：
+          <span class="w">大<span class="bpmf"><span class="sy">ㄉㄚ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">冒<span class="bpmf"><span class="sy">ㄇㄠ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">險<span class="bpmf"><span class="sy">ㄒㄧㄢ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">家<span class="bpmf"><span class="sy">ㄐㄧㄚ</span></span></span>
+          <span class="w">餐<span class="bpmf"><span class="sy">ㄘㄢ</span></span></span>
+          <span class="w">廳<span class="bpmf"><span class="sy">ㄊㄧㄥ</span></span></span>
+        </li>
+        <li>
+          <span class="w">下<span class="bpmf"><span class="sy">ㄒㄧㄚ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">午<span class="bpmf"><span class="sy">ㄨ</span><span class="tn">ˇ</span></span></span>：
+          <span class="w">獅<span class="bpmf"><span class="sy">ㄕ</span></span></span>
+          <span class="w">子<span class="bpmf"><span class="sy">ㄗ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">王<span class="bpmf"><span class="sy">ㄨㄤ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">慶<span class="bpmf"><span class="sy">ㄑㄧㄥ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">典<span class="bpmf"><span class="sy">ㄉㄧㄢ</span><span class="tn">ˇ</span></span></span>、
+          <span class="w">小<span class="bpmf"><span class="sy">ㄒㄧㄠ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">小<span class="bpmf"><span class="sy">ㄒㄧㄠ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">世<span class="bpmf"><span class="sy">ㄕ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">界<span class="bpmf"><span class="sy">ㄐㄧㄝ</span><span class="tn">ˋ</span></span></span>、
+          <span class="w">小<span class="bpmf"><span class="sy">ㄒㄧㄠ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">熊<span class="bpmf"><span class="sy">ㄒㄩㄥ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">維<span class="bpmf"><span class="sy">ㄨㄟ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">尼<span class="bpmf"><span class="sy">ㄋㄧ</span><span class="tn">ˊ</span></span></span>
+        </li>
+        <li>
+          <span class="w">晚<span class="bpmf"><span class="sy">ㄨㄢ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">餐<span class="bpmf"><span class="sy">ㄘㄢ</span></span></span>：
+          <span class="w">大<span class="bpmf"><span class="sy">ㄉㄚ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">街<span class="bpmf"><span class="sy">ㄐㄧㄝ</span></span></span>
+          <span class="w">餐<span class="bpmf"><span class="sy">ㄘㄢ</span></span></span>
+          <span class="w">廳<span class="bpmf"><span class="sy">ㄊㄧㄥ</span></span></span> →
+          <span class="w">看<span class="bpmf"><span class="sy">ㄎㄢ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">煙<span class="bpmf"><span class="sy">ㄧㄢ</span></span></span>
+          <span class="w">火<span class="bpmf"><span class="sy">ㄏㄨㄛ</span><span class="tn">ˇ</span></span></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>
+        Day 3｜1/17（日）
+        <span class="w">補<span class="bpmf"><span class="sy">ㄅㄨ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">玩<span class="bpmf"><span class="sy">ㄨㄢ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">與<span class="bpmf"><span class="sy">ㄩ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">回<span class="bpmf"><span class="sy">ㄏㄨㄟ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">家<span class="bpmf"><span class="sy">ㄐㄧㄚ</span></span></span>
+      </h2>
+      <ul>
+        <li>
+          <span class="w">上<span class="bpmf"><span class="sy">ㄕㄤ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">午<span class="bpmf"><span class="sy">ㄨ</span><span class="tn">ˇ</span></span></span>：
+          <span class="w">再<span class="bpmf"><span class="sy">ㄗㄞ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">玩<span class="bpmf"><span class="sy">ㄨㄢ</span><span class="tn">ˊ</span></span></span> 2～3
+          <span class="w">樣<span class="bpmf"><span class="sy">ㄧㄤ</span><span class="tn">ˋ</span></span></span>、
+          <span class="w">拍<span class="bpmf"><span class="sy">ㄆㄞ</span></span></span>
+          <span class="w">照<span class="bpmf"><span class="sy">ㄓㄠ</span><span class="tn">ˋ</span></span></span>、
+          <span class="w">買<span class="bpmf"><span class="sy">ㄇㄞ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">禮<span class="bpmf"><span class="sy">ㄌㄧ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">物<span class="bpmf"><span class="sy">ㄨ</span><span class="tn">ˋ</span></span></span>
+        </li>
+        <li>
+          <span class="w">早<span class="bpmf"><span class="sy">ㄗㄠ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">午<span class="bpmf"><span class="sy">ㄨ</span><span class="tn">ˇ</span></span></span>
+          <span class="w">餐<span class="bpmf"><span class="sy">ㄘㄢ</span></span></span>：
+          <span class="w">大<span class="bpmf"><span class="sy">ㄉㄚ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">街<span class="bpmf"><span class="sy">ㄐㄧㄝ</span></span></span>
+          <span class="w">市<span class="bpmf"><span class="sy">ㄕ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">集<span class="bpmf"><span class="sy">ㄐㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">咖<span class="bpmf"><span class="sy">ㄎㄚ</span></span></span>
+          <span class="w">啡<span class="bpmf"><span class="sy">ㄈㄟ</span></span></span>
+          <span class="w">店<span class="bpmf"><span class="sy">ㄉㄧㄢ</span><span class="tn">ˋ</span></span></span>
+        </li>
+        <li>
+          14:00
+          <span class="w">離<span class="bpmf"><span class="sy">ㄌㄧ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">開<span class="bpmf"><span class="sy">ㄎㄞ</span></span></span> → 16:15
+          <span class="w">前<span class="bpmf"><span class="sy">ㄑㄧㄢ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">到<span class="bpmf"><span class="sy">ㄉㄠ</span><span class="tn">ˋ</span></span></span>
+          <span class="w">機<span class="bpmf"><span class="sy">ㄐㄧ</span></span></span>
+          <span class="w">場<span class="bpmf"><span class="sy">ㄔㄤ</span><span class="tn">ˇ</span></span></span>
+        </li>
+        <li>
+          18:15–19:50
+          <span class="w">搭<span class="bpmf"><span class="sy">ㄉㄚ</span></span></span>
+          <span class="w">機<span class="bpmf"><span class="sy">ㄐㄧ</span></span></span>
+          <span class="w">回<span class="bpmf"><span class="sy">ㄏㄨㄟ</span><span class="tn">ˊ</span></span></span>
+          <span class="w">台<span class="bpmf"><span class="sy">ㄊㄞ</span><span class="tn">ˊ</span></span></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
