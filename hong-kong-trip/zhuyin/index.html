@@ -3,945 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>香港迪士尼三天兩夜行程儀表板</title>
-  <!-- 載入 Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts (Noto Sans TC 與 Inter) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF8F5',
-            navy: '#1E293B',
-            gold: '#D97706',
-            dream: '#2563EB',
-            blush: '#EC4899',
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <title>香港迪士尼三天兩夜</title>
   <style>
     body {
-      background-color: #faf8f5;
-      color: #1e293b;
-      font-family: 'Noto Sans TC', 'Inter', sans-serif;
-      -webkit-font-smoothing: antialiased;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #f7f7f5;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      line-height: 2;
     }
-
-    /* 注音直式排版於漢字右邊（完全無括弧） */
-    .zy-char {
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    header {
+      background: #fff;
+      color: #111;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e5e5e5;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.8rem;
+      color: #111;
+    }
+    .toggle-btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.3rem;
+      color: #111;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 6px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    /* 注音放右邊、無括弧 */
+    ruby {
+      ruby-position: under;
       display: inline-flex;
+      flex-direction: row;
       align-items: center;
-      line-height: 1.45;
       margin-right: 1px;
-      vertical-align: middle;
     }
-    .zy-base {
-      display: inline-block;
-    }
-    .zy-rt {
+    rt {
       writing-mode: vertical-rl;
-      text-orientation: upright;
-      font-size: 0.44em;
-      line-height: 0.92;
-      color: #64748b;
-      letter-spacing: -0.06em;
+      font-size: 0.52em;
+      line-height: 1;
+      color: #555;
       margin-left: 1px;
-      font-weight: 500;
       user-select: none;
     }
-
-    /* 隱藏注音模式 */
-    body.hide-zhuyin .zy-rt {
+    body.hide-zhuyin rt {
       display: none;
-    }
-    body.hide-zhuyin .zy-char {
-      margin-right: 0;
-    }
-
-    /* 柔和的卡片與捲軸美化 */
-    .soft-card {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px -2px rgba(30, 41, 59, 0.06),
-        0 2px 6px -1px rgba(30, 41, 59, 0.04);
-      border: 1px solid rgba(226, 232, 240, 0.7);
-    }
-
-    /* 隱藏橫向捲軸但保留滑動功能 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* 淡入動畫 */
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .tab-panel {
-      animation: fadeIn 0.25s ease-out;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- 頂部導覽列 -->
-  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-pink-500 flex items-center justify-center text-white shadow-sm shrink-0">
-          <!-- 簡易城堡圖示 SVG -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L9 7H7v3H4v11h16V10h-3V7h-2l-3-5zm-2 15H8v-3h2v3zm6 0h-2v-3h2v3zm-3-4a1 1 0 0 1 1 1v3h-2v-3a1 1 0 0 1 1-1z"/>
-          </svg>
-        </div>
-        <span class="font-bold text-slate-800 text-sm sm:text-base truncate" data-zy="香港迪士尼儀表板">香港迪士尼儀表板</span>
-      </div>
-
-      <!-- 顯示／隱藏注音切換開關 -->
-      <button
-        id="toggleZhuyinBtn"
-        type="button"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer shrink-0 shadow-sm"
-        aria-pressed="true"
-      >
-        <span id="zhuyinDot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-        <span id="zhuyinBtnLabel">隱藏注音</span>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        <ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby><ruby>迪<rt>ㄉㄧˊ</rt></ruby><ruby>士<rt>ㄕˋ</rt></ruby><ruby>尼<rt>ㄋㄧˊ</rt></ruby><ruby>三<rt>ㄙㄢ</rt></ruby><ruby>天<rt>ㄊㄧㄢ</rt></ruby><ruby>兩<rt>ㄌㄧㄤˇ</rt></ruby><ruby>夜<rt>ㄧㄝˋ</rt></ruby>
+      </h1>
+      <div>2027/01/15（五）～ 01/17（日）</div>
+      <button class="toggle-btn" onclick="document.body.classList.toggle('hide-zhuyin')">
+        顯示／隱藏注音
       </button>
+    </header>
+
+    <div class="card">
+      <h2>
+        <ruby>基<rt>ㄐㄧ</rt></ruby><ruby>本<rt>ㄅㄣˇ</rt></ruby><ruby>資<rt>ㄗ</rt></ruby><ruby>訊<rt>ㄒㄩㄣˋ</rt></ruby>
+      </h2>
+      <ul>
+        <li><ruby>去<rt>ㄑㄩˋ</rt></ruby><ruby>程<rt>ㄔㄥˊ</rt></ruby>：UO109（1/15 18:50–20:40）</li>
+        <li><ruby>回<rt>ㄏㄨㄟˊ</rt></ruby><ruby>程<rt>ㄔㄥˊ</rt></ruby>：UO182（1/17 18:15–19:50）</li>
+        <li><ruby>住<rt>ㄓㄨˋ</rt></ruby><ruby>宿<rt>ㄙㄨˋ</rt></ruby>：<ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby><ruby>銀<rt>ㄧㄣˊ</rt></ruby><ruby>樾<rt>ㄩㄝˋ</rt></ruby><ruby>美<rt>ㄇㄟˇ</rt></ruby><ruby>憬<rt>ㄐㄧㄥˇ</rt></ruby><ruby>閣<rt>ㄍㄜˊ</rt></ruby>（<ruby>東<rt>ㄉㄨㄥ</rt></ruby><ruby>涌<rt>ㄔㄨㄥ</rt></ruby><ruby>東<rt>ㄉㄨㄥ</rt></ruby><ruby>薈<rt>ㄏㄨㄟˋ</rt></ruby><ruby>城<rt>ㄔㄥˊ</rt></ruby>）</li>
+      </ul>
     </div>
-  </header>
 
-  <!-- Hero 橫幅 -->
-  <section class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-4">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-pink-500 text-white p-6 sm:p-8 shadow-lg">
-      <!-- 背景柔和光暈裝飾 -->
-      <div class="pointer-events-none absolute -top-20 -right-16 w-64 h-64 rounded-full bg-amber-300/25 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-pink-300/25 blur-3xl"></div>
-
-      <div class="relative z-10">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium mb-3 border border-white/20">
-          <span>✨</span>
-          <span>WF-003</span>
-          <span data-zy="旅遊儀表板">旅遊儀表板</span>
-        </div>
-
-        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug mb-2" data-zy="香港迪士尼三天兩夜">
-          香港迪士尼三天兩夜
-        </h1>
-        <p class="text-blue-50 text-sm sm:text-base font-medium mb-6">
-          2027<span data-zy="年">年</span>1<span data-zy="月">月</span>15<span data-zy="日">日</span><span data-zy="五">五</span>
-          <span data-zy="至">至</span>
-          1<span data-zy="月">月</span>17<span data-zy="日">日</span><span data-zy="日">日</span>
-        </p>
-
-        <!-- 3 張關鍵資訊摘要卡 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-          <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-4">
-            <div class="text-xs text-blue-100 mb-1" data-zy="去程班機">去程班機</div>
-            <div class="text-lg font-bold tracking-wide">UO109</div>
-            <div class="text-xs sm:text-sm text-white/90 mt-0.5">1/15 18:50–20:40</div>
-          </div>
-
-          <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-4">
-            <div class="text-xs text-blue-100 mb-1" data-zy="回程班機">回程班機</div>
-            <div class="text-lg font-bold tracking-wide">UO182</div>
-            <div class="text-xs sm:text-sm text-white/90 mt-0.5">1/17 18:15–19:50</div>
-          </div>
-
-          <div class="rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-4">
-            <div class="text-xs text-blue-100 mb-1" data-zy="飯店住宿">飯店住宿</div>
-            <div class="text-sm sm:text-base font-bold leading-snug" data-zy="香港銀樾美憬閣精選酒店">香港銀樾美憬閣精選酒店</div>
-            <div class="text-xs text-white/90 mt-0.5" data-zy="東涌東薈城">東涌東薈城</div>
-          </div>
-        </div>
-      </div>
+    <div class="card">
+      <h2>Day 1｜1/15（五）<ruby>抵<rt>ㄉㄧˇ</rt></ruby><ruby>達<rt>ㄉㄚˊ</rt></ruby><ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby></h2>
+      <ul>
+        <li>18:50–20:40 <ruby>搭<rt>ㄉㄚ</rt></ruby><ruby>機<rt>ㄐㄧ</rt></ruby><ruby>飛<rt>ㄈㄟ</rt></ruby><ruby>往<rt>ㄨㄤˇ</rt></ruby><ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby></li>
+        <li>21:30–22:15 <ruby>搭<rt>ㄉㄚ</rt></ruby><ruby>計<rt>ㄐㄧˋ</rt></ruby><ruby>程<rt>ㄔㄥˊ</rt></ruby><ruby>車<rt>ㄔㄜ</rt></ruby><ruby>回<rt>ㄏㄨㄟˊ</rt></ruby><ruby>飯<rt>ㄈㄢˋ</rt></ruby><ruby>店<rt>ㄉㄧㄢˋ</rt></ruby><ruby>休<rt>ㄒㄧㄡ</rt></ruby><ruby>息<rt>ㄒㄧˊ</rt></ruby></li>
+      </ul>
     </div>
-  </section>
 
-  <!-- 互動式分頁導覽列 -->
-  <nav class="max-w-6xl w-full mx-auto px-4 sm:px-6 mb-5">
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="行程分頁">
-      <button type="button" role="tab" data-tab="overview" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-blue-600 text-white shadow-sm">
-        <span data-zy="行程總覽">行程總覽</span>
-      </button>
-      <button type="button" role="tab" data-tab="day1" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-        1/15 <span data-zy="抵達香港">抵達香港</span>
-      </button>
-      <button type="button" role="tab" data-tab="day2" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-        1/16 <span data-zy="樂園全日">樂園全日</span>
-      </button>
-      <button type="button" role="tab" data-tab="day3" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-        1/17 <span data-zy="補玩與回程">補玩與回程</span>
-      </button>
-      <button type="button" role="tab" data-tab="food" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-        <span data-zy="美食推薦">美食推薦</span>
-      </button>
-      <button type="button" role="tab" data-tab="checklist" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-        <span data-zy="出發前檢查清單">出發前檢查清單</span>
-      </button>
-      <button type="button" role="tab" data-tab="maps" class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-        <span data-zy="地圖連結">地圖連結</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- 主要內容區塊 -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-12 flex-1">
-    <!-- 分頁 1：行程總覽 -->
-    <section id="panel-overview" class="tab-panel">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Day 1 -->
-        <div class="soft-card p-6 flex flex-col justify-between border-t-4 border-t-blue-500">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">Day 1 · 1/15</span>
-              <span class="text-xl">✈️</span>
-            </div>
-            <h2 class="text-xl font-bold text-slate-800 mb-2" data-zy="抵達香港">抵達香港</h2>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-zy="白天期末考與打包行李，晚上搭機抵達香港後，直接前往東涌飯店辦理入住並休息，保留體力給隔天樂園。">
-              白天期末考與打包行李，晚上搭機抵達香港後，直接前往東涌飯店辦理入住並休息，保留體力給隔天樂園。
-            </p>
-          </div>
-          <button type="button" onclick="switchTab('day1')" class="mt-5 w-full py-2.5 rounded-xl bg-blue-50 text-blue-700 font-semibold text-sm hover:bg-blue-100 transition-colors cursor-pointer">
-            <span data-zy="查看詳細時間軸">查看詳細時間軸</span> →
-          </button>
-        </div>
-
-        <!-- Day 2 -->
-        <div class="soft-card p-6 flex flex-col justify-between border-t-4 border-t-pink-500">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-pink-50 text-pink-700 text-xs font-bold">Day 2 · 1/16</span>
-              <span class="text-xl">🏰</span>
-            </div>
-            <h2 class="text-xl font-bold text-slate-800 mb-2" data-zy="迪士尼完整入園日">迪士尼完整入園日</h2>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-zy="本行程核心。一早直衝魔雪奇緣世界，依序玩熱門設施、看表演、找角色拍照與欣賞夜間煙火匯演。">
-              本行程核心。一早直衝魔雪奇緣世界，依序玩熱門設施、看表演、找角色拍照與欣賞夜間煙火匯演。
-            </p>
-          </div>
-          <button type="button" onclick="switchTab('day2')" class="mt-5 w-full py-2.5 rounded-xl bg-pink-50 text-pink-700 font-semibold text-sm hover:bg-pink-100 transition-colors cursor-pointer">
-            <span data-zy="查看十四項玩法順序">查看十四項玩法順序</span> →
-          </button>
-        </div>
-
-        <!-- Day 3 -->
-        <div class="soft-card p-6 flex flex-col justify-between border-t-4 border-t-amber-500">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">Day 3 · 1/17</span>
-              <span class="text-xl">🎁</span>
-            </div>
-            <h2 class="text-xl font-bold text-slate-800 mb-2" data-zy="補玩與回程">補玩與回程</h2>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-zy="使用二日票上午再入園補玩最喜歡的設施與吃早午餐；若疲累或下雨，改走東涌輕鬆行程。最晚">
-              使用二日票上午再入園補玩最喜歡的設施與吃早午餐；若疲累或下雨，改走東涌輕鬆行程。最晚
-            </p>
-            <p class="text-amber-700 font-semibold text-sm mt-1">16:15 <span data-zy="前抵達機場搭機">前抵達機場搭機</span></p>
-          </div>
-          <button type="button" onclick="switchTab('day3')" class="mt-5 w-full py-2.5 rounded-xl bg-amber-50 text-amber-800 font-semibold text-sm hover:bg-amber-100 transition-colors cursor-pointer">
-            <span data-zy="切換主方案與備案">切換主方案與備案</span> →
-          </button>
-        </div>
-      </div>
-
-      <!-- 溫馨提醒卡 -->
-      <div class="soft-card p-5 mt-5 bg-gradient-to-r from-amber-50/80 to-white border-amber-200/70">
-        <div class="flex items-start gap-3">
-          <span class="text-xl shrink-0">💡</span>
-          <div>
-            <h3 class="font-bold text-amber-900 text-sm sm:text-base mb-1" data-zy="規劃小提醒">規劃小提醒</h3>
-            <p class="text-slate-700 text-sm leading-relaxed" data-zy="樂園開放時間、表演、煙火與票價，請以出發前香港迪士尼官方公布為準。">
-              樂園開放時間、表演、煙火與票價，請以出發前香港迪士尼官方公布為準。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 分頁 2：1/15 抵達香港 -->
-    <section id="panel-day1" class="tab-panel hidden">
-      <div class="soft-card p-6">
-        <h2 class="text-xl font-bold text-slate-800 mb-5 flex items-center gap-2">
-          <span>✈️</span>
-          <span>1/15</span>
-          <span data-zy="抵達香港時間軸">抵達香港時間軸</span>
-        </h2>
-
-        <div class="relative border-l-2 border-blue-200 ml-3 pl-6 space-y-6">
-          <div class="relative">
-            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-blue-100"></span>
-            <div class="text-xs font-bold text-blue-600 mb-1" data-zy="白天">白天</div>
-            <h3 class="font-bold text-slate-800 text-base mb-1" data-zy="期末考與行李打包">期末考與行李打包</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-zy="行李前一晚先打包完成；證件、門票、充電器、孩子換洗衣物放隨身包。">
-              行李前一晚先打包完成；證件、門票、充電器、孩子換洗衣物放隨身包。
-            </p>
-          </div>
-
-          <div class="relative">
-            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-blue-100"></span>
-            <div class="text-xs font-bold text-blue-600 mb-1" data-zy="考後">考後</div>
-            <h3 class="font-bold text-slate-800 text-base mb-1" data-zy="回家取行李或直接前往機場">回家取行李或直接前往機場</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-zy="依出發機場與交通時間倒推，預留充足報到緩衝。">
-              依出發機場與交通時間倒推，預留充足報到緩衝。
-            </p>
-          </div>
-
-          <div class="relative">
-            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-pink-500 ring-4 ring-pink-100"></span>
-            <div class="text-xs font-bold text-pink-600 mb-1">18:50–20:40</div>
-            <h3 class="font-bold text-slate-800 text-base mb-1">UO109 <span data-zy="去程班機">去程班機</span></h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-zy="搭乘飛機前往香港國際機場，航廈資訊待出發前確認。">
-              搭乘飛機前往香港國際機場，航廈資訊待出發前確認。
-            </p>
-          </div>
-
-          <div class="relative">
-            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-blue-100"></span>
-            <div class="text-xs font-bold text-blue-600 mb-1">20:40 <span data-zy="後">後</span></div>
-            <h3 class="font-bold text-slate-800 text-base mb-1" data-zy="入境與領取行李">入境與領取行李</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              <span data-zy="預留約">預留約</span> 45–75 <span data-zy="分鐘，依當天人潮調整。">分鐘，依當天人潮調整。</span>
-            </p>
-          </div>
-
-          <div class="relative">
-            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-amber-100"></span>
-            <div class="text-xs font-bold text-amber-700 mb-1">21:30–22:15</div>
-            <h3 class="font-bold text-slate-800 text-base mb-1" data-zy="前往東涌銀樾美憬閣酒店辦理入住">前往東涌銀樾美憬閣酒店辦理入住</h3>
-            <p class="text-slate-600 text-sm leading-relaxed">
-              <span data-zy="機場搭計程車約">機場搭計程車約</span> 5–10 <span data-zy="分鐘，或搭">分鐘，或搭</span> S1 <span data-zy="巴士約">巴士約</span> 10–15 <span data-zy="分鐘；帶孩子與行李優先搭計程車。">分鐘；帶孩子與行李優先搭計程車。</span>
-            </p>
-          </div>
-
-          <div class="relative">
-            <span class="absolute -left-[33px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
-            <div class="text-xs font-bold text-emerald-700 mb-1" data-zy="入住後">入住後</div>
-            <h3 class="font-bold text-slate-800 text-base mb-1" data-zy="簡單晚餐與休息">簡單晚餐與休息</h3>
-            <p class="text-slate-600 text-sm leading-relaxed" data-zy="便利商店補給、洗澡休息，不安排夜間景點，保留體力給隔天樂園。">
-              便利商店補給、洗澡休息，不安排夜間景點，保留體力給隔天樂園。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 分頁 3：1/16 樂園全日（可勾選進度） -->
-    <section id="panel-day2" class="tab-panel hidden">
-      <div class="soft-card p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-              <span>🏰</span>
-              <span>1/16</span>
-              <span data-zy="樂園十四項建議玩法順序">樂園十四項建議玩法順序</span>
-            </h2>
-            <p class="text-sm text-slate-500 mt-1" data-zy="點擊卡片可勾選已完成，進度會自動保存在這台裝置。">
-              點擊卡片可勾選已完成，進度會自動保存在這台裝置。
-            </p>
-          </div>
-          <div class="flex items-center gap-3 shrink-0">
-            <span id="day2ProgressText" class="px-3 py-1.5 rounded-full bg-pink-50 text-pink-700 font-bold text-sm">0 / 14</span>
-            <button type="button" id="resetDay2Btn" class="text-xs text-slate-500 hover:text-slate-800 underline cursor-pointer">
-              <span data-zy="重設">重設</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 進度條 -->
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
-          <div id="day2ProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-pink-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-
-        <!-- 14 步驟清單容器（由 JS 動態渲染並加上注音） -->
-        <div id="day2List" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-      </div>
-    </section>
-
-    <!-- 分頁 4：1/17 補玩與回程 -->
-    <section id="panel-day3" class="tab-panel hidden">
-      <div class="soft-card p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-            <span>🎁</span>
-            <span>1/17</span>
-            <span data-zy="補玩與回程安排">補玩與回程安排</span>
-          </h2>
-          <div class="inline-flex rounded-2xl bg-slate-100 p-1">
-            <button type="button" id="planABtn" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white text-blue-700 shadow-sm">
-              <span data-zy="主方案">主方案</span>
-            </button>
-            <button type="button" id="planBBtn" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
-              <span data-zy="備案">備案</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 主方案內容 -->
-        <div id="planAContent" class="space-y-4">
-          <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100 text-blue-900 text-sm sm:text-base font-medium">
-            ✨ <span data-zy="二日票第二天再入園補玩，含大街市集咖啡店早午餐。">二日票第二天再入園補玩，含大街市集咖啡店早午餐。</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
-              <div class="text-xs font-bold text-blue-600 mb-1" data-zy="早上">早上</div>
-              <div class="font-bold text-slate-800 mb-1" data-zy="飯店早餐與退房寄放行李">飯店早餐與退房寄放行李</div>
-              <p class="text-sm text-slate-600" data-zy="先確認行李寄放與取回時間，輕鬆出發。">先確認行李寄放與取回時間，輕鬆出發。</p>
-            </div>
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
-              <div class="text-xs font-bold text-pink-600 mb-1" data-zy="上午">上午</div>
-              <div class="font-bold text-slate-800 mb-1" data-zy="補玩最喜歡的設施與角色拍照">補玩最喜歡的設施與角色拍照</div>
-              <p class="text-sm text-slate-600" data-zy="不排太滿，優先玩孩子最想再玩的項目與最後購物。">不排太滿，優先玩孩子最想再玩的項目與最後購物。</p>
-            </div>
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
-              <div class="text-xs font-bold text-amber-600 mb-1" data-zy="早午餐">早午餐</div>
-              <div class="font-bold text-slate-800 mb-1" data-zy="大街市集咖啡店">大街市集咖啡店</div>
-              <p class="text-sm text-slate-600" data-zy="米奇鬆餅、主題甜點與西式餐點，氣氛悠閒好拍照。">米奇鬆餅、主題甜點與西式餐點，氣氛悠閒好拍照。</p>
-            </div>
-            <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/70">
-              <div class="text-xs font-bold text-amber-700 mb-1">14:00–14:30 / 16:15</div>
-              <div class="font-bold text-slate-800 mb-1" data-zy="離園取行李並前往機場">離園取行李並前往機場</div>
-              <p class="text-sm text-slate-700"><span data-zy="最晚">最晚</span> 16:15 <span data-zy="前抵達機場，搭乘">前抵達機場，搭乘</span> UO182 (18:15–19:50)<span data-zy="。">。</span></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 備案內容 -->
-        <div id="planBContent" class="hidden space-y-4">
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-100 text-amber-900 text-sm sm:text-base font-medium">
-            ☂️ <span data-zy="備案：孩子疲累或天氣不佳時，改走東涌輕鬆行程。">備案：孩子疲累或天氣不佳時，改走東涌輕鬆行程。</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
-              <div class="text-xs font-bold text-blue-600 mb-1" data-zy="早上">早上</div>
-              <div class="font-bold text-slate-800 mb-1" data-zy="睡晚一點、早餐與寄放行李">睡晚一點、早餐與寄放行李</div>
-              <p class="text-sm text-slate-600" data-zy="讓孩子充分恢復體力，退房後寄放行李。">讓孩子充分恢復體力，退房後寄放行李。</p>
-            </div>
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
-              <div class="text-xs font-bold text-emerald-600 mb-1" data-zy="上午">上午</div>
-              <div class="font-bold text-slate-800 mb-1"><span data-zy="東薈城名店倉或昂坪">東薈城名店倉或昂坪</span> 360</div>
-              <p class="text-sm text-slate-600" data-zy="飯店就在東薈城旁，昂坪纜車站步行可達，視排隊情況決定。">飯店就在東薈城旁，昂坪纜車站步行可達，視排隊情況決定。</p>
-            </div>
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white">
-              <div class="text-xs font-bold text-amber-600 mb-1" data-zy="中午">中午</div>
-              <div class="font-bold text-slate-800 mb-1" data-zy="東涌輕鬆午餐與取行李">東涌輕鬆午餐與取行李</div>
-              <p class="text-sm text-slate-600" data-zy="不安排太遠景點，吃完飯悠閒取回行李。">不安排太遠景點，吃完飯悠閒取回行李。</p>
-            </div>
-            <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/70">
-              <div class="text-xs font-bold text-amber-700 mb-1">16:15 <span data-zy="前">前</span></div>
-              <div class="font-bold text-slate-800 mb-1" data-zy="抵達機場準備回家">抵達機場準備回家</div>
-              <p class="text-sm text-slate-700"><span data-zy="搭乘">搭乘</span> UO182 (18:15–19:50) <span data-zy="回程班機。">回程班機。</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 分頁 5：美食推薦 -->
-    <section id="panel-food" class="tab-panel hidden">
-      <div id="foodGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-
-    <!-- 分頁 6：出發前檢查清單 -->
-    <section id="panel-checklist" class="tab-panel hidden">
-      <div class="soft-card p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
-              <span>✅</span>
-              <span data-zy="出發前檢查清單">出發前檢查清單</span>
-            </h2>
-            <p class="text-sm text-slate-500 mt-1" data-zy="勾選狀態會自動儲存於瀏覽器，下次打開也不會消失。">
-              勾選狀態會自動儲存於瀏覽器，下次打開也不會消失。
-            </p>
-          </div>
-          <span id="checkProgressText" class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-sm shrink-0">0 / 11</span>
-        </div>
-
-        <!-- 進度條 -->
-        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-6">
-          <div id="checkProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-
-        <div id="checklistContainer" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- 分頁 7：地圖連結 -->
-    <section id="panel-maps" class="tab-panel hidden">
-      <div id="mapsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-    </section>
-  </main>
-
-  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 text-center text-xs text-slate-400">
-    WF-003 · <span data-zy="香港迪士尼三天兩夜旅遊規劃儀表板">香港迪士尼三天兩夜旅遊規劃儀表板</span>
-  </footer>
-
-  <script>
-    // 常見繁體中文字 → 台灣標準注音對照表（涵蓋本行程所有漢字）
-    const ZHUYIN_MAP = {
-      '香': 'ㄒㄧㄤ', '港': 'ㄍㄤˇ', '迪': 'ㄉㄧˊ', '士': 'ㄕˋ', '尼': 'ㄋㄧˊ',
-      '三': 'ㄙㄢ', '天': 'ㄊㄧㄢ', '兩': 'ㄌㄧㄤˇ', '夜': 'ㄧㄝˋ', '行': 'ㄒㄧㄥˊ',
-      '程': 'ㄔㄥˊ', '儀': 'ㄧˊ', '表': 'ㄅㄧㄠˇ', '板': 'ㄅㄢˇ', '旅': 'ㄌㄩˇ',
-      '遊': 'ㄧㄡˊ', '年': 'ㄋㄧㄢˊ', '月': 'ㄩㄝˋ', '日': 'ㄖˋ', '五': 'ㄨˇ',
-      '至': 'ㄓˋ', '去': 'ㄑㄩˋ', '班': 'ㄅㄢ', '機': 'ㄐㄧ', '回': 'ㄏㄨㄟˊ',
-      '飯': 'ㄈㄢˋ', '店': 'ㄉㄧㄢˋ', '住': 'ㄓㄨˋ', '宿': 'ㄙㄨˋ', '銀': 'ㄧㄣˊ',
-      '樾': 'ㄩㄝˋ', '美': 'ㄇㄟˇ', '憬': 'ㄐㄧㄥˇ', '閣': 'ㄍㄜˊ', '精': 'ㄐㄧㄥ',
-      '選': 'ㄒㄩㄢˇ', '酒': 'ㄐㄧㄡˇ', '東': 'ㄉㄨㄥ', '涌': 'ㄔㄨㄥ', '薈': 'ㄏㄨㄟˋ',
-      '城': 'ㄔㄥˊ', '總': 'ㄗㄨㄥˇ', '覽': 'ㄌㄢˇ', '抵': 'ㄉㄧˇ', '達': 'ㄉㄚˊ',
-      '樂': 'ㄌㄜˋ', '園': 'ㄩㄢˊ', '全': 'ㄑㄩㄢˊ', '補': 'ㄅㄨˇ', '玩': 'ㄨㄢˊ',
-      '與': 'ㄩˇ', '食': 'ㄕˊ', '推': 'ㄊㄨㄟ', '薦': 'ㄐㄧㄢˋ', '出': 'ㄔㄨ',
-      '發': 'ㄈㄚ', '前': 'ㄑㄧㄢˊ', '檢': 'ㄐㄧㄢˇ', '查': 'ㄔㄚˊ', '清': 'ㄑㄧㄥ',
-      '單': 'ㄉㄢ', '地': 'ㄉㄧˋ', '圖': 'ㄊㄨˊ', '連': 'ㄌㄧㄢˊ', '結': 'ㄐㄧㄝˊ',
-      '白': 'ㄅㄞˊ', '期': 'ㄑㄧˊ', '末': 'ㄇㄛˋ', '考': 'ㄎㄠˇ', '打': 'ㄉㄚˇ',
-      '包': 'ㄅㄠ', '李': 'ㄌㄧˇ', '晚': 'ㄨㄢˇ', '上': 'ㄕㄤˋ', '搭': 'ㄉㄚ',
-      '後': 'ㄏㄡˋ', '直': 'ㄓˊ', '接': 'ㄐㄧㄝ', '往': 'ㄨㄤˇ', '辦': 'ㄅㄢˋ',
-      '理': 'ㄌㄧˇ', '入': 'ㄖㄨˋ', '並': 'ㄅㄧㄥˋ', '休': 'ㄒㄧㄡ', '息': 'ㄒㄧˊ',
-      '保': 'ㄅㄠˇ', '留': 'ㄌㄧㄡˊ', '體': 'ㄊㄧˇ', '力': 'ㄌㄧˋ', '給': 'ㄍㄟˇ',
-      '隔': 'ㄍㄜˊ', '詳': 'ㄒㄧㄤˊ', '細': 'ㄒㄧˋ', '時': 'ㄕˊ', '間': 'ㄐㄧㄢ',
-      '軸': 'ㄓㄡˊ', '完': 'ㄨㄢˊ', '整': 'ㄓㄥˇ', '本': 'ㄅㄣˇ', '核': 'ㄏㄜˊ',
-      '心': 'ㄒㄧㄣ', '一': 'ㄧ', '早': 'ㄗㄠˇ', '衝': 'ㄔㄨㄥ', '魔': 'ㄇㄛˊ',
-      '雪': 'ㄒㄩㄝˇ', '奇': 'ㄑㄧˊ', '緣': 'ㄩㄢˊ', '世': 'ㄕˋ', '界': 'ㄐㄧㄝˋ',
-      '依': 'ㄧ', '序': 'ㄒㄩˋ', '熱': 'ㄖㄜˋ', '門': 'ㄇㄣˊ', '設': 'ㄕㄜˋ',
-      '施': 'ㄕ', '看': 'ㄎㄢˋ', '演': 'ㄧㄢˇ', '找': 'ㄓㄠˇ', '角': 'ㄐㄩㄝˊ',
-      '色': 'ㄙㄜˋ', '拍': 'ㄆㄞ', '照': 'ㄓㄠˋ', '欣': 'ㄒㄧㄣ', '賞': 'ㄕㄤˇ',
-      '煙': 'ㄧㄢ', '火': 'ㄏㄨㄛˇ', '匯': 'ㄏㄨㄟˋ', '十': 'ㄕˊ', '四': 'ㄙˋ',
-      '項': 'ㄒㄧㄤˋ', '法': 'ㄈㄚˇ', '順': 'ㄕㄨㄣˋ', '使': 'ㄕˇ', '用': 'ㄩㄥˋ',
-      '二': 'ㄦˋ', '票': 'ㄆㄧㄠˋ', '午': 'ㄨˇ', '再': 'ㄗㄞˋ', '最': 'ㄗㄨㄟˋ',
-      '喜': 'ㄒㄧˇ', '歡': 'ㄏㄨㄢ', '的': 'ㄉㄜ˙', '吃': 'ㄔ', '餐': 'ㄘㄢ',
-      '若': 'ㄖㄨㄛˋ', '疲': 'ㄆㄧˊ', '累': 'ㄌㄟˋ', '或': 'ㄏㄨㄛˋ', '下': 'ㄒㄧㄚˋ',
-      '雨': 'ㄩˇ', '改': 'ㄍㄞˇ', '走': 'ㄗㄡˇ', '輕': 'ㄑㄧㄥ', '鬆': 'ㄙㄨㄥ',
-      '場': 'ㄔㄤˇ', '切': 'ㄑㄧㄝ', '換': 'ㄏㄨㄢˋ', '主': 'ㄓㄨˇ', '方': 'ㄈㄤ',
-      '案': 'ㄢˋ', '備': 'ㄅㄟˋ', '規': 'ㄍㄨㄟ', '劃': 'ㄏㄨㄚˋ', '小': 'ㄒㄧㄠˇ',
-      '提': 'ㄊㄧˊ', '醒': 'ㄒㄧㄥˇ', '開': 'ㄎㄞ', '放': 'ㄈㄤˋ', '價': 'ㄐㄧㄚˋ',
-      '請': 'ㄑㄧㄥˇ', '以': 'ㄧˇ', '官': 'ㄍㄨㄢ', '公': 'ㄍㄨㄥ', '布': 'ㄅㄨˋ',
-      '為': 'ㄨㄟˊ', '準': 'ㄓㄨㄣˇ', '成': 'ㄔㄥˊ', '證': 'ㄓㄥˋ', '件': 'ㄐㄧㄢˋ',
-      '充': 'ㄔㄨㄥ', '電': 'ㄉㄧㄢˋ', '器': 'ㄑㄧˋ', '孩': 'ㄏㄞˊ', '子': 'ㄗˇ',
-      '衣': 'ㄧ', '物': 'ㄨˋ', '隨': 'ㄙㄨㄟˊ', '身': 'ㄕㄣ', '家': 'ㄐㄧㄚ',
-      '取': 'ㄑㄩˇ', '交': 'ㄐㄧㄠ', '通': 'ㄊㄨㄥ', '倒': 'ㄉㄠˋ', '預': 'ㄩˋ',
-      '足': 'ㄗㄨˊ', '報': 'ㄅㄠˋ', '到': 'ㄉㄠˋ', '緩': 'ㄏㄨㄢˇ', '乘': 'ㄔㄥˊ',
-      '飛': 'ㄈㄟ', '國': 'ㄍㄨㄛˊ', '際': 'ㄐㄧˋ', '航': 'ㄏㄤˊ', '廈': 'ㄒㄧㄚˋ',
-      '資': 'ㄗ', '訊': 'ㄒㄩㄣˋ', '待': 'ㄉㄞˋ', '確': 'ㄑㄩㄝˋ', '認': 'ㄖㄣˋ',
-      '境': 'ㄐㄧㄥˋ', '領': 'ㄌㄧㄥˇ', '約': 'ㄩㄝ', '分': 'ㄈㄣ', '鐘': 'ㄓㄨㄥ',
-      '人': 'ㄖㄣˊ', '潮': 'ㄔㄠˊ', '調': 'ㄊㄧㄠˊ', '計': 'ㄐㄧˋ', '車': 'ㄔㄜ',
-      '巴': 'ㄅㄚ', '帶': 'ㄉㄞˋ', '優': 'ㄧㄡ', '先': 'ㄒㄧㄢ', '便': 'ㄅㄧㄢˋ',
-      '利': 'ㄌㄧˋ', '商': 'ㄕㄤ', '給': 'ㄐㄧˇ', '洗': 'ㄒㄧˇ', '澡': 'ㄗㄠˇ',
-      '不': 'ㄅㄨˋ', '安': 'ㄢ', '排': 'ㄆㄞˊ', '景': 'ㄐㄧㄥˇ', '點': 'ㄉㄧㄢˇ',
-      '建': 'ㄐㄧㄢˋ', '議': 'ㄧˋ', '擊': 'ㄐㄧˊ', '卡': 'ㄎㄚˇ', '片': 'ㄆㄧㄢˋ',
-      '可': 'ㄎㄜˇ', '勾': 'ㄍㄡ', '已': 'ㄧˇ', '進': 'ㄐㄧㄣˋ', '度': 'ㄉㄨˋ',
-      '會': 'ㄏㄨㄟˋ', '自': 'ㄗˋ', '動': 'ㄉㄨㄥˋ', '存': 'ㄘㄨㄣˊ', '在': 'ㄗㄞˋ',
-      '這': 'ㄓㄜˋ', '台': 'ㄊㄞˊ', '裝': 'ㄓㄨㄤ', '置': 'ㄓˋ', '重': 'ㄔㄨㄥˊ',
-      '鎮': 'ㄓㄣˋ', '大': 'ㄉㄚˋ', '街': 'ㄐㄧㄝ', '快': 'ㄎㄨㄞˋ', '速': 'ㄙㄨˋ',
-      '堡': 'ㄅㄠˇ', '合': 'ㄏㄜˊ', '幻': 'ㄏㄨㄢˋ', '之': 'ㄓ', '嶺': 'ㄌㄧㄥˇ',
-      '滑': 'ㄏㄨㄚˊ', '橇': 'ㄑㄧㄠ', '逛': 'ㄍㄨㄤˋ', '見': 'ㄐㄧㄢˋ', '面': 'ㄇㄧㄢˋ',
-      '反': 'ㄈㄢˇ', '斗': 'ㄉㄡˇ', '兵': 'ㄅㄧㄥ', '營': 'ㄧㄥˊ', '彈': 'ㄊㄢˊ',
-      '弓': 'ㄍㄨㄥ', '狗': 'ㄍㄡˇ', '具': 'ㄐㄩˋ', '團': 'ㄊㄨㄢˊ', '跳': 'ㄊㄧㄠˋ',
-      '降': 'ㄐㄧㄤˋ', '傘': 'ㄙㄢˇ', '迷': 'ㄇㄧˊ', '離': 'ㄌㄧˊ', '宅': 'ㄓㄞˊ',
-      '灰': 'ㄏㄨㄟ', '熊': 'ㄒㄩㄥˊ', '山': 'ㄕㄢ', '極': 'ㄐㄧˊ', '礦': 'ㄎㄨㄤˋ',
-      '冒': 'ㄇㄠˋ', '險': 'ㄒㄧㄢˇ', '廳': 'ㄊㄧㄥ', '探': 'ㄊㄢˋ', '森': 'ㄙㄣ',
-      '林': 'ㄌㄧㄣˊ', '河': 'ㄏㄜˊ', '流': 'ㄌㄧㄡˊ', '獅': 'ㄕ', '王': 'ㄨㄤˊ',
-      '慶': 'ㄑㄧㄥˋ', '典': 'ㄉㄧㄢˇ', '熊': 'ㄒㄩㄥˊ', '維': 'ㄨㄟˊ', '歷': 'ㄌㄧˋ',
-      '米': 'ㄇㄧˇ', '曲': 'ㄑㄩˇ', '姑': 'ㄍㄨ', '娘': 'ㄋㄧㄤˊ', '旋': 'ㄒㄩㄢˊ',
-      '轉': 'ㄓㄨㄢˇ', '木': 'ㄇㄨˋ', '馬': 'ㄇㄚˇ', '象': 'ㄒㄧㄤˋ', '瘋': 'ㄈㄥ',
-      '帽': 'ㄇㄠˋ', '杯': 'ㄅㄟ', '皇': 'ㄏㄨㄤˊ', '室': 'ㄕˋ', '宴': 'ㄧㄢˋ',
-      '明': 'ㄇㄧㄥˊ', '蟻': 'ㄧˇ', '俠': 'ㄒㄧㄚˊ', '黃': 'ㄏㄨㄤˊ', '蜂': 'ㄈㄥ',
-      '女': 'ㄋㄩˇ', '鐵': 'ㄊㄧㄝˇ', '甲': 'ㄐㄧㄚˇ', '太': 'ㄊㄞˋ', '空': 'ㄎㄨㄥ',
-      '碟': 'ㄉㄧㄝˊ', '購': 'ㄍㄡˋ', '含': 'ㄏㄢˊ', '市': 'ㄕˋ', '集': 'ㄐㄧˊ',
-      '咖': 'ㄎㄚ', '啡': 'ㄈㄟ', '退': 'ㄊㄨㄟˋ', '房': 'ㄈㄤˊ', '寄': 'ㄐㄧˋ',
-      '還': 'ㄏㄞˊ', '想': 'ㄒㄧㄤˇ', '餅': 'ㄅㄧㄥˇ', '甜': 'ㄊㄧㄢˊ', '西': 'ㄒㄧ',
-      '式': 'ㄕˋ', '氣': 'ㄑㄧˋ', '氛': 'ㄈㄣ', '悠': 'ㄧㄡ', '閒': 'ㄒㄧㄢˊ',
-      '好': 'ㄏㄠˇ', '睡': 'ㄕㄨㄟˋ', '復': 'ㄈㄨˋ', '名': 'ㄇㄧㄥˊ', '倉': 'ㄘㄤ',
-      '昂': 'ㄤˊ', '坪': 'ㄆㄧㄥˊ', '纜': 'ㄌㄢˇ', '站': 'ㄓㄢˋ', '步': 'ㄅㄨˋ',
-      '視': 'ㄕˋ', '情': 'ㄑㄧㄥˊ', '況': 'ㄎㄨㄤˋ', '決': 'ㄐㄩㄝˊ', '定': 'ㄉㄧㄥˋ',
-      '遠': 'ㄩㄢˇ', '阿': 'ㄚ', '德': 'ㄉㄜˊ', '爾': 'ㄦˇ', '畔': 'ㄆㄢˋ',
-      '碧': 'ㄅㄧˋ', '帶': 'ㄉㄞˋ', '亞': 'ㄧㄚˋ', '洲': 'ㄓㄡ', '多': 'ㄉㄨㄛ',
-      '料': 'ㄌㄧㄠˋ', '半': 'ㄅㄢˋ', '助': 'ㄓㄨˋ', '套': 'ㄊㄠˋ', '適': 'ㄕˋ',
-      '北': 'ㄅㄟˇ', '歐': 'ㄡ', '題': 'ㄊㄧˊ', '強': 'ㄑㄧㄤˊ', '羊': 'ㄧㄤˊ',
-      '膝': 'ㄒㄧ', '海': '海', '鮮': 'ㄒㄧㄢ', '燴': 'ㄏㄨㄟˋ', '粉': 'ㄈㄣˇ',
-      '粵': 'ㄩㄝˋ', '坐': 'ㄗㄨㄛˋ', '常': 'ㄔㄤˊ', '口': 'ㄎㄡˇ', '味': 'ㄨㄟˋ',
-      '燒': 'ㄕㄠ', '烤': 'ㄎㄠˇ', '籠': 'ㄌㄨㄥˊ', '南': 'ㄋㄢˊ', '雞': 'ㄐㄧ',
-      '咖': 'ㄎㄚ', '哩': 'ㄌㄧ', '位': 'ㄨㄟˋ', '由': 'ㄧㄡˊ', '態': 'ㄊㄞˋ',
-      '瀏': 'ㄌㄧㄡˊ', '次': 'ㄘˋ', '消': 'ㄒㄧㄠ', '失': 'ㄕ', '數': 'ㄕㄨˋ',
-      '高': 'ㄍㄠ', '齡': 'ㄌㄧㄥˊ', '護': 'ㄏㄨˋ', '照': 'ㄓㄠˋ', '八': 'ㄅㄚ',
-      '達': 'ㄉㄚˊ', '信': 'ㄒㄧㄣˋ', '幣': 'ㄅㄧˋ', '現': 'ㄒㄧㄢˋ', '金': 'ㄐㄧㄣ',
-      '源': 'ㄩㄢˊ', '水': 'ㄕㄨㄟˇ', '壺': 'ㄏㄨˊ', '週': 'ㄓㄡ', '告': 'ㄍㄠˋ',
-      '澳': 'ㄠˋ', '開': 'ㄎㄞ', '啟': 'ㄑㄧˇ', '導': 'ㄉㄠˇ', '航': 'ㄏㄤˊ',
-      '額': '額', '限': 'ㄒㄧㄢˋ', '公': 'ㄍㄨㄥ', '須': 'ㄒㄩ', '挑': 'ㄊㄧㄠ',
-      '選': 'ㄒㄩㄢˇ', '擇': 'ㄗㄜˊ', '首': 'ㄕㄡˇ', '中': 'ㄓㄨㄥ', '更': 'ㄍㄥˋ',
-      '要': 'ㄧㄠˋ', '無': 'ㄨˊ', '有': 'ㄧㄡˇ', '但': 'ㄉㄢˋ', '仍': 'ㄖㄥˊ',
-      '能': 'ㄋㄥˊ', '同': 'ㄊㄨㄥˊ', '對': 'ㄉㄨㄟˋ', '影': 'ㄧㄥˇ', '響': 'ㄒㄧㄤˇ',
-      '類': 'ㄌㄟˋ', '種': 'ㄓㄨㄥˇ', '需': 'ㄒㄩ', '要': 'ㄧㄠˋ', '儲': 'ㄔㄨˇ',
-      '瀏': 'ㄌㄧㄡˊ', '額': 'ㄜˊ', '海': 'ㄏㄞˇ', '各': 'ㄍㄜˋ', '所': 'ㄙㄨㄛˇ',
-      '環': 'ㄏㄨㄢˊ', '沉': 'ㄔㄣˊ', '浸': 'ㄐㄧㄣˋ', '感': 'ㄍㄢˇ', '茶': 'ㄔㄚˊ',
-      '偏': 'ㄆㄧㄢ', '易': 'ㄧˋ', '零': 'ㄌㄧㄥˊ', '乾': 'ㄍㄢ', '淨': 'ㄐㄧㄥˋ',
-      '薄': 'ㄅㄠˊ', '外': 'ㄨㄞˋ', '藥': 'ㄧㄠˋ', '漫': 'ㄇㄢˋ', '轉': 'ㄓㄨㄢˇ',
-      '頭': 'ㄊㄡˊ', '線': 'ㄒㄧㄢˋ', '區': 'ㄑㄩ', '內': 'ㄋㄟˋ', '涼': 'ㄌㄧㄤˊ',
-      '刺': 'ㄘˋ', '激': 'ㄐㄧ', '跳': 'ㄊㄧㄠˋ', '過': 'ㄍㄨㄛˋ', '坐': 'ㄗㄨㄛˋ',
-      '燈': 'ㄉㄥ', '光': 'ㄍㄨㄤ', '慢': 'ㄇㄢˋ', '收': 'ㄕㄡ', '尾': 'ㄨㄟˇ',
-      '少': 'ㄕㄠˇ', '量': 'ㄌㄧㄤˋ', '險': 'ㄒㄧㄢˇ', '療': 'ㄌㄧㄠˊ', '障': 'ㄓㄤˋ',
-      '政': 'ㄓㄥˋ', '策': 'ㄘㄜˋ', '消': 'ㄒㄧㄠ', '取': 'ㄑㄩˇ', '效': 'ㄒㄧㄠˋ',
-      '文': 'ㄨㄣˊ', '登': 'ㄉㄥ', '維': 'ㄨㄟˊ', '護': 'ㄏㄨˋ', '電': 'ㄉㄧㄢˋ',
-      '子': 'ㄗˇ', '正': 'ㄓㄥˋ', '常': 'ㄔㄤˊ', '管': 'ㄍㄨㄢˇ', '道': 'ㄉㄠˋ',
-      '狀': 'ㄓㄨㄤˋ', '態': 'ㄊㄞˋ', '完': 'ㄨㄢˊ', '成': 'ㄔㄥˊ', '約': 'ㄩㄝ',
-      '旁': 'ㄆㄤˊ', '可': 'ㄎㄜˇ', '達': 'ㄉㄚˊ', '飯': 'ㄈㄢˋ', '後': 'ㄏㄡˋ',
-      '退': 'ㄊㄨㄟˋ', '回': 'ㄏㄨㄟˊ', '去': 'ㄑㄩˋ', '最': 'ㄗㄨㄟˋ'
-    };
-
-    // 將一段文字轉換成無括弧、注音在右邊的 HTML
-    function toZhuyinHTML(text) {
-      let result = '';
-      for (const ch of text) {
-        const zy = ZHUYIN_MAP[ch];
-        if (zy) {
-          result += `<span class="zy-char"><span class="zy-base">${ch}</span><span class="zy-rt">${zy}</span></span>`;
-        } else {
-          result += ch;
-        }
-      }
-      return result;
-    }
-
-    // 掃描所有帶 data-zy 屬性的靜態標籤並轉換
-    function hydrateStaticZhuyin() {
-      document.querySelectorAll('[data-zy]').forEach((el) => {
-        const raw = el.getAttribute('data-zy');
-        el.innerHTML = toZhuyinHTML(raw);
-      });
-    }
-
-    // 1/16 樂園 14 步驟資料
-    const DAY2_STEPS = [
-      { id: 1, title: '美國小鎮大街快速拍照、城堡前合照', desc: '入園先留紀念，不要停留太久購物' },
-      { id: 2, title: '魔雪奇幻之旅', desc: '魔雪奇緣世界招牌設施，不限身高，越晚越多人' },
-      { id: 3, title: '雪嶺滑雪橇', desc: '家庭式過山車，需 95 公分以上' },
-      { id: 4, title: '魔雪奇緣世界逛街、角色見面', desc: '趁上午人較少，順便休息補水' },
-      { id: 5, title: '反斗奇兵大本營', desc: '彈弓狗、玩具兵團跳降傘，適合低年級孩子' },
-      { id: 6, title: '迷離大宅', desc: '香港迪士尼獨家設施，不限身高，室內涼快' },
-      { id: 7, title: '灰熊山極速礦車', desc: '需 112 公分以上，太刺激就跳過改休息' },
-      { id: 8, title: '午餐：大冒險家餐廳', desc: '亞洲多國料理選擇多，坐下來休息補體力' },
-      { id: 9, title: '探險世界：森林河流之旅與獅子王慶典', desc: '下午放慢節奏，表演可坐著休息' },
-      { id: 10, title: '幻想世界：小熊維尼、小小世界、米奇幻想曲', desc: '適合低年級孩子，室內避開下午人潮' },
-      { id: 11, title: '旋轉木馬、小飛象、瘋帽子旋轉杯', desc: '輕鬆項目，排隊太長留到 1/17 上午補玩' },
-      { id: 12, title: '晚餐：大街餐廳或皇室宴會廳', desc: '坐下來吃熱食，靠近出口與夜間匯演動線' },
-      { id: 13, title: '明日世界：蟻俠、鐵甲奇俠、太空飛碟', desc: '晚上燈光氣氛好，視孩子體力彈性安排' },
-      { id: 14, title: '美國小鎮大街購物與夜間匯演煙火', desc: '提早找好觀賞位置，結束後慢慢離園' },
-    ];
-
-    // 美食推薦資料
-    const FOOD_LIST = [
-      {
-        name: '大冒險家餐廳',
-        en: "Explorer's Club Restaurant",
-        loc: '迷離莊園',
-        reason: '亞洲多國料理選擇多，半自助與套餐形式適合一家人各取所需，環境有探險主題。',
-        fit: '1/16 午餐首選，玩完迷離大宅後坐下休息。',
-        color: 'blue',
-      },
-      {
-        name: '阿德爾港畔餐廳',
-        en: 'Golden Crocus Inn',
-        loc: '魔雪奇緣世界',
-        reason: '北歐主題氛圍強，羊膝、海鮮燴與森林貓耳粉很有特色，沉浸感很好。',
-        fit: '1/16 上午玩完魔雪奇緣後提早午餐。',
-        color: 'pink',
-      },
-      {
-        name: '大街餐廳',
-        en: 'Plaza Inn',
-        loc: '美國小鎮大街',
-        reason: '中式與粵式坐下用餐，適合想吃熱食與家常口味的一家人，位置方便離園。',
-        fit: '1/16 晚餐首選，看完夜間匯演後離園順路。',
-        color: 'amber',
-      },
-      {
-        name: '皇室宴會廳',
-        en: 'Royal Banquet Hall',
-        loc: '幻想世界',
-        reason: '選擇多，有中式、日式、燒烤與國際料理，適合孩子挑食或想省時間。',
-        fit: '1/16 晚餐備案，熱門時段建議避開尖峰。',
-        color: 'emerald',
-      },
-      {
-        name: '大街市集咖啡店',
-        en: 'Main Street Corner Cafe',
-        loc: '美國小鎮大街',
-        reason: '米奇鬆餅、主題甜點與西式餐點，氣氛悠閒而且非常適合拍照。',
-        fit: '1/17 早午餐首選，悠閒享受最後入園時光。',
-        color: 'pink',
-      },
-      {
-        name: '碧林餐廳／河景餐廳',
-        en: 'Tahitian Terrace / River View Cafe',
-        loc: '探險世界',
-        reason: '東南亞與港式風味，海南雞飯、咖哩等選擇多，適合想吃亞洲口味。',
-        fit: '1/16 下午或 1/17 彈性備案。',
-        color: 'amber',
-      },
-    ];
-
-    // 出發前檢查清單資料
-    const CHECKLIST_ITEMS = [
-      { id: 'c1', text: '補齊飯店訂房細節：入住與退房時間、早餐、行李寄放', defaultDone: false },
-      { id: 'c2', text: '確認同行人數、孩子年齡與身高', defaultDone: false },
-      { id: 'c3', text: '香港迪士尼二日票已購買（1/16 至 1/17）', defaultDone: true },
-      { id: 'c4', text: '確認入園預約已完成，電子門票可正常開啟', defaultDone: false },
-      { id: 'c5', text: '確認去回程機場、航廈與行李額度', defaultDone: false },
-      { id: 'c6', text: '確認護照效期與香港入境文件需求', defaultDone: false },
-      { id: 'c7', text: '旅遊保險、海外醫療與行李保障', defaultDone: false },
-      { id: 'c8', text: '八達通、信用卡、少量港幣現金', defaultDone: false },
-      { id: 'c9', text: 'eSIM 或漫遊、充電器、轉接頭、行動電源', defaultDone: false },
-      { id: 'c10', text: '孩子衣物、薄外套、雨具、水壺與常用藥', defaultDone: false },
-      { id: 'c11', text: '出發前一週確認樂園開放時間、表演與煙火公告', defaultDone: false },
-    ];
-
-    // 8 個 Google Maps 連結
-    const MAPS_LIST = [
-      { name: '香港銀樾美憬閣精選酒店', tag: '住宿', url: 'https://www.google.com/maps/search/?api=1&query=The+Silveri+Hong+Kong+MGallery+Tung+Chung', icon: '🏨' },
-      { name: '香港迪士尼樂園', tag: '樂園', url: 'https://www.google.com/maps/search/?api=1&query=Hong+Kong+Disneyland', icon: '🏰' },
-      { name: '香港國際機場', tag: '機場', url: 'https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport', icon: '✈️' },
-      { name: '東涌站', tag: '交通', url: 'https://www.google.com/maps/search/?api=1&query=Tung+Chung+MTR+Station', icon: '🚇' },
-      { name: '東薈城名店倉', tag: '購物', url: 'https://www.google.com/maps/search/?api=1&query=Citygate+Outlets+Tung+Chung', icon: '🛍️' },
-      { name: '昂坪 360', tag: '景點', url: 'https://www.google.com/maps/search/?api=1&query=Ngong+Ping+360+Tung+Chung', icon: '🚡' },
-      { name: '欣澳站', tag: '轉乘', url: 'https://www.google.com/maps/search/?api=1&query=Sunny+Bay+MTR+Station', icon: '🔄' },
-      { name: '迪士尼站', tag: '交通', url: 'https://www.google.com/maps/search/?api=1&query=Disneyland+Resort+MTR+Station', icon: '✨' },
-    ];
-
-    // LocalStorage 鍵名
-    const STORAGE_DAY2 = 'wf003_day2_done_v1';
-    const STORAGE_CHECK = 'wf003_checklist_v1';
-
-    function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveJSON(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        // 忽略無痕模式或受限環境錯誤
-      }
-    }
-
-    // 渲染 1/16 14 步驟
-    function renderDay2() {
-      const doneMap = loadJSON(STORAGE_DAY2, {});
-      const container = document.getElementById('day2List');
-      container.innerHTML = '';
-
-      let doneCount = 0;
-      DAY2_STEPS.forEach((step) => {
-        const isDone = !!doneMap[step.id];
-        if (isDone) doneCount++;
-
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = `w-full text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
-          isDone
-            ? 'bg-emerald-50/70 border-emerald-200 opacity-85'
-            : 'bg-white border-slate-200 hover:border-blue-300 hover:shadow-sm'
-        }`;
-        card.innerHTML = `
-          <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
-            isDone ? 'bg-emerald-500 text-white' : 'bg-blue-50 text-blue-700'
-          }">
-            ${isDone ? '✓' : step.id}
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="font-bold text-sm sm:text-base ${isDone ? 'line-through text-slate-500' : 'text-slate-800'}">
-              ${toZhuyinHTML(step.title)}
-            </div>
-            <div class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-              ${toZhuyinHTML(step.desc)}
-            </div>
-          </div>
-        `;
-        card.addEventListener('click', () => {
-          const current = loadJSON(STORAGE_DAY2, {});
-          current[step.id] = !current[step.id];
-          saveJSON(STORAGE_DAY2, current);
-          renderDay2();
-        });
-        container.appendChild(card);
-      });
-
-      document.getElementById('day2ProgressText').textContent = `${doneCount} / ${DAY2_STEPS.length}`;
-      const pct = Math.round((doneCount / DAY2_STEPS.length) * 100);
-      document.getElementById('day2ProgressBar').style.width = `${pct}%`;
-    }
-
-    // 渲染美食推薦
-    function renderFood() {
-      const grid = document.getElementById('foodGrid');
-      const badgeStyles = {
-        blue: 'bg-blue-50 text-blue-700',
-        pink: 'bg-pink-50 text-pink-700',
-        amber: 'bg-amber-50 text-amber-800',
-        emerald: 'bg-emerald-50 text-emerald-700',
-      };
-      grid.innerHTML = FOOD_LIST.map((f) => `
-        <div class="soft-card p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeStyles[f.color]}">${toZhuyinHTML(f.loc)}</span>
-              <span class="text-lg">🍽️</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-800">${toZhuyinHTML(f.name)}</h3>
-            <div class="text-xs text-slate-400 mb-3">${f.en}</div>
-            <p class="text-sm text-slate-600 leading-relaxed mb-3">${toZhuyinHTML(f.reason)}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-100 text-xs sm:text-sm font-medium text-amber-800">
-            ${toZhuyinHTML(f.fit)}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // 渲染出發前檢查清單
-    function renderChecklist() {
-      const saved = loadJSON(STORAGE_CHECK, null);
-      const state = saved || Object.fromEntries(CHECKLIST_ITEMS.map((i) => [i.id, i.defaultDone]));
-      if (!saved) saveJSON(STORAGE_CHECK, state);
-
-      const container = document.getElementById('checklistContainer');
-      container.innerHTML = '';
-
-      let doneCount = 0;
-      CHECKLIST_ITEMS.forEach((item) => {
-        const checked = !!state[item.id];
-        if (checked) doneCount++;
-
-        const label = document.createElement('label');
-        label.className = `flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer ${
-          checked
-            ? 'bg-emerald-50/70 border-emerald-200'
-            : 'bg-white border-slate-200 hover:border-emerald-300'
-        }`;
-        label.innerHTML = `
-          <input type="checkbox" ${checked ? 'checked' : ''} class="mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" />
-          <span class="text-sm sm:text-base leading-relaxed ${checked ? 'line-through text-slate-500' : 'text-slate-800 font-medium'}">
-            ${toZhuyinHTML(item.text)}
-          </span>
-        `;
-        label.querySelector('input').addEventListener('change', (e) => {
-          state[item.id] = e.target.checked;
-          saveJSON(STORAGE_CHECK, state);
-          renderChecklist();
-        });
-        container.appendChild(label);
-      });
-
-      document.getElementById('checkProgressText').textContent = `${doneCount} / ${CHECKLIST_ITEMS.length}`;
-      const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
-      document.getElementById('checkProgressBar').style.width = `${pct}%`;
-    }
-
-    // 渲染 Google Maps 連結卡片
-    function renderMaps() {
-      const grid = document.getElementById('mapsGrid');
-      grid.innerHTML = MAPS_LIST.map((m) => `
-        <a href="${m.url}" target="_blank" rel="noopener noreferrer"
-           class="soft-card p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-md transition-all border border-slate-200/80 group">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-2xl">${m.icon}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">${toZhuyinHTML(m.tag)}</span>
-            </div>
-            <h3 class="font-bold text-slate-800 text-base leading-snug mb-3">${toZhuyinHTML(m.name)}</h3>
-          </div>
-          <div class="text-xs font-semibold text-blue-600 group-hover:text-blue-700 flex items-center gap-1">
-            <span>Google Map</span>
-            <span>→</span>
-          </div>
-        </a>
-      `).join('');
-    }
-
-    // 分頁切換邏輯
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
-      document.getElementById(`panel-${tabId}`)?.classList.remove('hidden');
-
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-tab') === tabId;
-        btn.className = active
-          ? 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-blue-600 text-white shadow-sm'
-          : 'tab-btn whitespace-nowrap px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
-      });
-    }
-
-    // 初始化事件
-    window.addEventListener('DOMContentLoaded', () => {
-      hydrateStaticZhuyin();
-      renderDay2();
-      renderFood();
-      renderChecklist();
-      renderMaps();
-
-      // 綁定分頁按鈕
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
-      });
-
-      // 綁定注音開關
-      const toggleBtn = document.getElementById('toggleZhuyinBtn');
-      const label = document.getElementById('zhuyinBtnLabel');
-      const dot = document.getElementById('zhuyinDot');
-      toggleBtn.addEventListener('click', () => {
-        const hidden = document.body.classList.toggle('hide-zhuyin');
-        toggleBtn.setAttribute('aria-pressed', String(!hidden));
-        label.textContent = hidden ? '顯示注音' : '隱藏注音';
-        dot.className = hidden ? 'w-2.5 h-2.5 rounded-full bg-slate-300' : 'w-2.5 h-2.5 rounded-full bg-amber-500';
-      });
-
-      // 綁定 1/16 重設按鈕
-      document.getElementById('resetDay2Btn').addEventListener('click', () => {
-        saveJSON(STORAGE_DAY2, {});
-        renderDay2();
-      });
-
-      // 綁定 1/17 主方案／備案切換
-      const planABtn = document.getElementById('planABtn');
-      const planBBtn = document.getElementById('planBBtn');
-      const planAContent = document.getElementById('planAContent');
-      const planBContent = document.getElementById('planBContent');
-
-      planABtn.addEventListener('click', () => {
-        planAContent.classList.remove('hidden');
-        planBContent.classList.add('hidden');
-        planABtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white text-blue-700 shadow-sm';
-        planBBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900';
-      });
-
-      planBBtn.addEventListener('click', () => {
-        planBContent.classList.remove('hidden');
-        planAContent.classList.add('hidden');
-        planBBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-white text-amber-800 shadow-sm';
-        planABtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:text-slate-900';
-      });
-    });
-  </script>
-</body>
-</html>
+    <div class="card">
+      <h2>Day 2｜1/16（六）<ruby>迪<rt>ㄉㄧˊ</rt></ruby><ruby>士<rt>ㄕˋ</rt></ruby><ruby>尼<rt>ㄋㄧˊ</rt></ruby><ruby>玩<rt>ㄨㄢˊ</rt></ruby><ruby>整<rt>ㄓㄥˇ</rt></ruby><ruby>天<rt>ㄊㄧㄢ</rt></ruby></h2>
+      <ul>
+        <li><ruby>早<rt>ㄗㄠˇ</rt></ruby><ruby>上<rt>ㄕㄤˋ</rt></ruby>：<ruby>東<rt>ㄉㄨㄥ</rt></ruby><ruby>涌
