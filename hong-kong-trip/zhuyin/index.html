@@ -11,7 +11,7 @@
       color: #222;
       margin: 0;
       padding: 24px 16px;
-      line-height: 2.6;
+      line-height: 2.5;
       letter-spacing: 0.08em;
     }
     .container {
@@ -30,7 +30,7 @@
       margin: 0 0 12px 0;
       font-size: 2rem;
       color: #111;
-      line-height: 1.8;
+      line-height: 1.9;
     }
     .subtitle {
       font-size: 1.05rem;
@@ -62,39 +62,47 @@
       color: #111;
       border-bottom: 1px solid #eee;
       padding-bottom: 10px;
-      line-height: 1.8;
+      line-height: 1.9;
     }
     ul {
       margin: 0;
       padding-left: 22px;
     }
     li {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       font-size: 1.15rem;
     }
-    /* 注音在字右邊、無括弧、拉開間距 */
-    ruby {
-      display: inline-flex;
-      flex-direction: row;
-      align-items: center;
-      margin-right: 6px;
-      vertical-align: middle;
+
+    /* 修正：注音在字右邊、無括弧、聲調靠右置中、拉開字距 */
+    ruby.z {
+      ruby-position: under;
+      ruby-align: center;
+      display: inline-ruby;
+      margin-right: 0.45em;
     }
-    rt {
+    ruby.z rt {
+      display: inline-block;
       writing-mode: vertical-rl;
-      text-orientation: upright;
-      font-size: 0.48em;
-      line-height: 1.1;
+      text-orientation: mixed;
+      ruby-align: center;
+      font-size: 0.5em;
+      line-height: 1.15;
       color: #444;
-      margin-left: 3px;
-      letter-spacing: 0.05em;
+      margin-left: 0.18em;
+      text-align: center;
+      vertical-align: middle;
       user-select: none;
     }
+    /* 針對部分瀏覽器對 rt 內聲調符號的置中補強 */
+    ruby.z rt::first-line {
+      text-align: center;
+    }
+
     body.hide-zhuyin rt {
       display: none;
     }
-    body.hide-zhuyin ruby {
-      margin-right: 1px;
+    body.hide-zhuyin ruby.z {
+      margin-right: 0.08em;
     }
   </style>
 </head>
@@ -102,7 +110,7 @@
   <div class="container">
     <header>
       <h1>
-        <ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby><ruby>迪<rt>ㄉㄧˊ</rt></ruby><ruby>士<rt>ㄕˋ</rt></ruby><ruby>尼<rt>ㄋㄧˊ</rt></ruby><ruby>三<rt>ㄙㄢ</rt></ruby><ruby>天<rt>ㄊㄧㄢ</rt></ruby><ruby>兩<rt>ㄌㄧㄤˇ</rt></ruby><ruby>夜<rt>ㄧㄝˋ</rt></ruby>
+        <ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby><ruby class="z">迪<rt>ㄉㄧˊ</rt></ruby><ruby class="z">士<rt>ㄕˋ</rt></ruby><ruby class="z">尼<rt>ㄋㄧˊ</rt></ruby><ruby class="z">三<rt>ㄙㄢ</rt></ruby><ruby class="z">天<rt>ㄊㄧㄢ</rt></ruby><ruby class="z">兩<rt>ㄌㄧㄤˇ</rt></ruby><ruby class="z">夜<rt>ㄧㄝˋ</rt></ruby>
       </h1>
       <div class="subtitle">2027/01/15（五）～ 01/17（日）</div>
       <button class="toggle-btn" onclick="document.body.classList.toggle('hide-zhuyin')">
@@ -112,43 +120,25 @@
 
     <div class="card">
       <h2>
-        <ruby>基<rt>ㄐㄧ</rt></ruby><ruby>本<rt>ㄅㄣˇ</rt></ruby><ruby>資<rt>ㄗ</rt></ruby><ruby>訊<rt>ㄒㄩㄣˋ</rt></ruby>
+        <ruby class="z">基<rt>ㄐㄧ</rt></ruby><ruby class="z">本<rt>ㄅㄣˇ</rt></ruby><ruby class="z">資<rt>ㄗ</rt></ruby><ruby class="z">訊<rt>ㄒㄩㄣˋ</rt></ruby>
       </h2>
       <ul>
-        <li><ruby>去<rt>ㄑㄩˋ</rt></ruby><ruby>程<rt>ㄔㄥˊ</rt></ruby>：UO109（1/15 18:50–20:40）</li>
-        <li><ruby>回<rt>ㄏㄨㄟˊ</rt></ruby><ruby>程<rt>ㄔㄥˊ</rt></ruby>：UO182（1/17 18:15–19:50）</li>
-        <li><ruby>住<rt>ㄓㄨˋ</rt></ruby><ruby>宿<rt>ㄙㄨˋ</rt></ruby>：<ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby><ruby>銀<rt>ㄧㄣˊ</rt></ruby><ruby>樾<rt>ㄩㄝˋ</rt></ruby><ruby>美<rt>ㄇㄟˇ</rt></ruby><ruby>憬<rt>ㄐㄧㄥˇ</rt></ruby><ruby>閣<rt>ㄍㄜˊ</rt></ruby>（<ruby>東<rt>ㄉㄨㄥ</rt></ruby><ruby>涌<rt>ㄔㄨㄥ</rt></ruby><ruby>東<rt>ㄉㄨㄥ</rt></ruby><ruby>薈<rt>ㄏㄨㄟˋ</rt></ruby><ruby>城<rt>ㄔㄥˊ</rt></ruby>）</li>
+        <li><ruby class="z">去<rt>ㄑㄩˋ</rt></ruby><ruby class="z">程<rt>ㄔㄥˊ</rt></ruby>：UO109（1/15 18:50–20:40）</li>
+        <li><ruby class="z">回<rt>ㄏㄨㄟˊ</rt></ruby><ruby class="z">程<rt>ㄔㄥˊ</rt></ruby>：UO182（1/17 18:15–19:50）</li>
+        <li><ruby class="z">住<rt>ㄓㄨˋ</rt></ruby><ruby class="z">宿<rt>ㄙㄨˋ</rt></ruby>：<ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby><ruby class="z">銀<rt>ㄧㄣˊ</rt></ruby><ruby class="z">樾<rt>ㄩㄝˋ</rt></ruby><ruby class="z">美<rt>ㄇㄟˇ</rt></ruby><ruby class="z">憬<rt>ㄐㄧㄥˇ</rt></ruby><ruby class="z">閣<rt>ㄍㄜˊ</rt></ruby>（<ruby class="z">東<rt>ㄉㄨㄥ</rt></ruby><ruby class="z">涌<rt>ㄔㄨㄥ</rt></ruby><ruby class="z">東<rt>ㄉㄨㄥ</rt></ruby><ruby class="z">薈<rt>ㄏㄨㄟˋ</rt></ruby><ruby class="z">城<rt>ㄔㄥˊ</rt></ruby>）</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>Day 1｜1/15（五）<ruby>抵<rt>ㄉㄧˇ</rt></ruby><ruby>達<rt>ㄉㄚˊ</rt></ruby><ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby></h2>
+      <h2>Day 1｜1/15（五）<ruby class="z">抵<rt>ㄉㄧˇ</rt></ruby><ruby class="z">達<rt>ㄉㄚˊ</rt></ruby><ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby></h2>
       <ul>
-        <li>18:50–20:40 <ruby>搭<rt>ㄉㄚ</rt></ruby><ruby>機<rt>ㄐㄧ</rt></ruby><ruby>飛<rt>ㄈㄟ</rt></ruby><ruby>往<rt>ㄨㄤˇ</rt></ruby><ruby>香<rt>ㄒㄧㄤ</rt></ruby><ruby>港<rt>ㄍㄤˇ</rt></ruby></li>
-        <li>21:30–22:15 <ruby>搭<rt>ㄉㄚ</rt></ruby><ruby>計<rt>ㄐㄧˋ</rt></ruby><ruby>程<rt>ㄔㄥˊ</rt></ruby><ruby>車<rt>ㄔㄜ</rt></ruby><ruby>回<rt>ㄏㄨㄟˊ</rt></ruby><ruby>飯<rt>ㄈㄢˋ</rt></ruby><ruby>店<rt>ㄉㄧㄢˋ</rt></ruby><ruby>休<rt>ㄒㄧㄡ</rt></ruby><ruby>息<rt>ㄒㄧˊ</rt></ruby></li>
+        <li>18:50–20:40 <ruby class="z">搭<rt>ㄉㄚ</rt></ruby><ruby class="z">機<rt>ㄐㄧ</rt></ruby><ruby class="z">飛<rt>ㄈㄟ</rt></ruby><ruby class="z">往<rt>ㄨㄤˇ</rt></ruby><ruby class="z">香<rt>ㄒㄧㄤ</rt></ruby><ruby class="z">港<rt>ㄍㄤˇ</rt></ruby></li>
+        <li>21:30–22:15 <ruby class="z">搭<rt>ㄉㄚ</rt></ruby><ruby class="z">計<rt>ㄐㄧˋ</rt></ruby><ruby class="z">程<rt>ㄔㄥˊ</rt></ruby><ruby class="z">車<rt>ㄔㄜ</rt></ruby><ruby class="z">回<rt>ㄏㄨㄟˊ</rt></ruby><ruby class="z">飯<rt>ㄈㄢˋ</rt></ruby><ruby class="z">店<rt>ㄉㄧㄢˋ</rt></ruby><ruby class="z">休<rt>ㄒㄧㄡ</rt></ruby><ruby class="z">息<rt>ㄒㄧˊ</rt></ruby></li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>Day 2｜1/16（六）<ruby>迪<rt>ㄉㄧˊ</rt></ruby><ruby>士<rt>ㄕˋ</rt></ruby><ruby>尼<rt>ㄋㄧˊ</rt></ruby><ruby>玩<rt>ㄨㄢˊ</rt></ruby><ruby>整<rt>ㄓㄥˇ</rt></ruby><ruby>天<rt>ㄊㄧㄢ</rt></ruby></h2>
+      <h2>Day 2｜1/16（六）<ruby class="z">迪<rt>ㄉㄧˊ</rt></ruby><ruby class="z">士<rt>ㄕˋ</rt></ruby><ruby class="z">尼<rt>ㄋㄧˊ</rt></ruby><ruby class="z">玩<rt>ㄨㄢˊ</rt></ruby><ruby class="z">整<rt>ㄓㄥˇ</rt></ruby><ruby class="z">天<rt>ㄊㄧㄢ</rt></ruby></h2>
       <ul>
-        <li><ruby>早<rt>ㄗㄠˇ</rt></ruby><ruby>上<rt>ㄕㄤˋ</rt></ruby>：<ruby>東<rt>ㄉㄨㄥ</rt></ruby><ruby>涌<rt>ㄔㄨㄥ</rt></ruby><ruby>站<rt>ㄓㄢˋ</rt></ruby> → <ruby>欣<rt>ㄒㄧㄣ</rt></ruby><ruby>澳<rt>ㄠˋ</rt></ruby><ruby>站<rt>ㄓㄢˋ</rt></ruby> → <ruby>迪<rt>ㄉㄧˊ</rt></ruby><ruby>士<rt>ㄕˋ</rt></ruby><ruby>尼<rt>ㄋㄧˊ</rt></ruby><ruby>站<rt>ㄓㄢˋ</rt></ruby></li>
-        <li><ruby>上<rt>ㄕㄤˋ</rt></ruby><ruby>午<rt>ㄨˇ</rt></ruby>：<ruby>魔<rt>ㄇㄛˊ</rt></ruby><ruby>雪<rt>ㄒㄩㄝˇ</rt></ruby><ruby>奇<rt>ㄑㄧˊ</rt></ruby><ruby>緣<rt>ㄩㄢˊ</rt></ruby><ruby>世<rt>ㄕˋ</rt></ruby><ruby>界<rt>ㄐㄧㄝˋ</rt></ruby> → <ruby>反<rt>ㄈㄢˇ</rt></ruby><ruby>斗<rt>ㄉㄡˇ</rt></ruby><ruby>奇<rt>ㄑㄧˊ</rt></ruby><ruby>兵<rt>ㄅㄧㄥ</rt></ruby> → <ruby>迷<rt>ㄇㄧˊ</rt></ruby><ruby>離<rt>ㄌㄧˊ</rt></ruby><ruby>大<rt>ㄉㄚˋ</rt></ruby><ruby>宅<rt>ㄓㄞˊ</rt></ruby></li>
-        <li><ruby>午<rt>ㄨˇ</rt></ruby><ruby>餐<rt>ㄘㄢ</rt></ruby>：<ruby>大<rt>ㄉㄚˋ</rt></ruby><ruby>冒<rt>ㄇㄠˋ</rt></ruby><ruby>險<rt>ㄒㄧㄢˇ</rt></ruby><ruby>家<rt>ㄐㄧㄚ</rt></ruby><ruby>餐<rt>ㄘㄢ</rt></ruby><ruby>廳<rt>ㄊㄧㄥ</rt></ruby></li>
-        <li><ruby>下<rt>ㄒㄧㄚˋ</rt></ruby><ruby>午<rt>ㄨˇ</rt></ruby>：<ruby>獅<rt>ㄕ</rt></ruby><ruby>子<rt>ㄗˇ</rt></ruby><ruby>王<rt>ㄨㄤˊ</rt></ruby><ruby>慶<rt>ㄑㄧㄥˋ</rt></ruby><ruby>典<rt>ㄉㄧㄢˇ</rt></ruby>、<ruby>小<rt>ㄒㄧㄠˇ</rt></ruby><ruby>小<rt>ㄒㄧㄠˇ</rt></ruby><ruby>世<rt>ㄕˋ</rt></ruby><ruby>界<rt>ㄐㄧㄝˋ</rt></ruby>、<ruby>小<rt>ㄒㄧㄠˇ</rt></ruby><ruby>熊<rt>ㄒㄩㄥˊ</rt></ruby><ruby>維<rt>ㄨㄟˊ</rt></ruby><ruby>尼<rt>ㄋㄧˊ</rt></ruby></li>
-        <li><ruby>晚<rt>ㄨㄢˇ</rt></ruby><ruby>餐<rt>ㄘㄢ</rt></ruby>：<ruby>大<rt>ㄉㄚˋ</rt></ruby><ruby>街<rt>ㄐㄧㄝ</rt></ruby><ruby>餐<rt>ㄘㄢ</rt></ruby><ruby>廳<rt>ㄊㄧㄥ</rt></ruby> → <ruby>看<rt>ㄎㄢˋ</rt></ruby><ruby>煙<rt>ㄧㄢ</rt></ruby><ruby>火<rt>ㄏㄨㄛˇ</rt></ruby></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>Day 3｜1/17（日）<ruby>補<rt>ㄅㄨˇ</rt></ruby><ruby>玩<rt>ㄨㄢˊ</rt></ruby><ruby>與<rt>ㄩˇ</rt></ruby><ruby>回<rt>ㄏㄨㄟˊ</rt></ruby><ruby>家<rt>ㄐㄧㄚ</rt></ruby></h2>
-      <ul>
-        <li><ruby>上<rt>ㄕㄤˋ</rt></ruby><ruby>午<rt>ㄨˇ</rt></ruby>：<ruby>再<rt>ㄗㄞˋ</rt></ruby><ruby>玩<rt>ㄨㄢˊ</rt></ruby> 2～3 <ruby>樣<rt>ㄧㄤˋ</rt></ruby>、<ruby>拍<rt>ㄆㄞ</rt></ruby><ruby>照<rt>ㄓㄠˋ</rt></ruby>、<ruby>買<rt>ㄇㄞˇ</rt></ruby><ruby>禮<rt>ㄌㄧˇ</rt></ruby><ruby>物<rt>ㄨˋ</rt></ruby></li>
-        <li><ruby>早<rt>ㄗㄠˇ</rt></ruby><ruby>午<rt>ㄨˇ</rt></ruby><ruby>餐<rt>ㄘㄢ</rt></ruby>：<ruby>大<rt>ㄉㄚˋ</rt></ruby><ruby>街<rt>ㄐㄧㄝ</rt></ruby><ruby>市<rt>ㄕˋ</rt></ruby><ruby>集<rt>ㄐㄧˊ</rt></ruby><ruby>咖<rt>ㄎㄚ</rt></ruby><ruby>啡<rt>ㄈㄟ</rt></ruby><ruby>店<rt>ㄉㄧㄢˋ</rt></ruby></li>
-        <li>14:00 <ruby>離<rt>ㄌㄧˊ</rt></ruby><ruby>開<rt>ㄎㄞ</rt></ruby> → 16:15 <ruby>前<rt>ㄑㄧㄢˊ</rt></ruby><ruby>到<rt>ㄉㄠˋ</rt></ruby><ruby>機<rt>ㄐㄧ</rt></ruby><ruby>場<rt>ㄔㄤˇ</rt></ruby></li>
-        <li>18:15–19:50 <ruby>搭<rt>ㄉㄚ</rt></ruby><ruby>機<rt>ㄐㄧ</rt></ruby><ruby>回<rt>ㄏㄨㄟˊ</rt></ruby><ruby>台<rt>ㄊㄞˊ</rt></ruby></li>
-      </ul>
-    </div>
-  </div>
-</body>
-</html>
+        <li><ruby class="z">早<rt>ㄗㄠˇ</rt></ruby><ruby class="z">上<rt>ㄕㄤˋ</rt></ruby>：<ruby class="z">東<rt>ㄉㄨㄥ</rt></ruby><ruby class="z">涌<rt>ㄔㄨㄥ</rt></ruby><ruby class="z">站<rt>ㄓㄢˋ</rt></ruby> → <ruby class="z">欣<rt>ㄒㄧㄣ</rt></ruby><ruby class="z">澳<rt>ㄠˋ</rt></ruby><ruby class="z">站<rt>ㄓㄢˋ</rt></ruby> → <ruby class="z">迪<rt>ㄉㄧˊ</rt></ruby><ruby class="z">士<rt>ㄕˋ</rt></ruby><ruby class="z">尼<rt>ㄋㄧˊ</rt></ruby><ruby class="z">站<rt>ㄓㄢˋ</rt></ruby></li>
+        <li><ruby class="z">上<rt>ㄕㄤˋ</rt></ruby><ruby class="z">午<rt>ㄨˇ</rt></ruby>：<ruby class="z">魔<rt>ㄇㄛˊ</rt></ruby><ruby class="z">雪<rt>ㄒㄩㄝˇ</rt></ruby><ruby class="z">奇<rt>ㄑㄧˊ</rt></ruby><ruby class="
