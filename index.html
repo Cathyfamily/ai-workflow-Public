@@ -5,7 +5,7 @@
 :root{--ink:#263238;--muted:#607080;--bg:#FFF8EE;--card:#FFFFFF;--line:#FFE0B2}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#FFF8EE,#E3F2FD);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
 main{width:min(1040px,calc(100% - 32px));margin:40px auto}h1{font-size:34px;margin:0 0 6px}.sub{color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}.stat span{color:var(--muted);font-size:14px}.stat strong{display:block;font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:24px 0}.stat{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}.stat span{color:var(--muted);font-size:14px}.stat strong{display:block;font-size:30px}
 .section{margin:28px 0}.section h2{font-size:20px;margin:0 0 12px;padding:8px 14px;border-radius:12px;color:#fff}
 .sA h2{background:#42A5F5}.sB h2{background:#AB47BC}.sC h2{background:#FF7043}.sD h2{background:#5C6BC0}.sE h2{background:#26A69A}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card{background:var(--card);border:1px solid #ECEFF1;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
@@ -18,7 +18,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:28px 0}
 @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <header><h1>🌈 AI 工作流儀表板</h1><p class="sub">依分類查看每個工作流的名稱、狀態與規劃大綱</p></header>
-<section class="stats"><div class="stat"><span>工作流總數</span><strong>7</strong></div><div class="stat"><span>進行中</span><strong>3</strong></div><div class="stat"><span>規劃中</span><strong>3</strong></div><div class="stat"><span>暫停</span><strong>1</strong></div></section>
+<section class="stats"><div class="stat"><span>工作流總數</span><strong>7</strong></div><div class="stat"><span>進行中</span><strong>4</strong></div><div class="stat"><span>規劃中</span><strong>1</strong></div><div class="stat"><span>暫停</span><strong>1</strong></div><div class="stat"><span>完成</span><strong>1</strong></div></section>
 
 <section class="section sA"><h2>A｜個人生活與智慧管理</h2><div class="grid">
 <article class="card"><div class="top"><span class="code">WF-001</span><span class="badge paused">⏸ 暫停</span></div><h3>Gmail AI 智慧整理</h3><ul class='outline'><li>核心：AI 自動分類，讓重要信不被淹沒</li><li>七標籤：重要／財務／生活／工作學習／促銷／旅遊／待確認</li><li>安全原則：不刪信、不誤判帳務與驗證信</li><li>目前 v3 安全測試模式，待額度恢復規劃 v4</li></ul></article>
@@ -35,7 +35,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:28px 0}
 
 <section class="section sD"><h2>D｜工作與專業成長</h2><div class="grid">
 <article class="card"><div class="top"><span class="code">WF-005</span><span class="badge active">▶ 進行中</span></div><h3>🎓 我的個人學習與閱讀計畫</h3><ul class='outline'><li>報名：2027/1/4–2/1，繳費期限 3 天內</li><li>考試：2027/3/20 初級兩科</li><li>核心：iPAS 備考＋每日閱讀成長</li><li>科目一打底、科目二應用，考前模擬衝刺</li></ul></article>
-<article class="card"><div class="top"><span class="code">WF-007</span><span class="badge planned">🧭 規劃中</span></div><h3>🗂️ iPAS 題庫規劃</h3><ul class='outline'><li>500 題結構化與主題分類完成</li><li>已答 39 題，正確率 56%，Muse版刷題中</li><li>題庫資料同步 GitHub，Apps Script 版同步，LINE LIFF 規劃中</li></ul></article>
+<article class="card"><div class="top"><span class="code">WF-007</span><span class="badge active">▶ 進行中</span></div><h3>🗂️ iPAS 題庫規劃</h3><ul class='outline'><li>500 題結構化與主題分類完成</li><li>已答 39 題，正確率 56%，Muse版刷題中</li><li>題庫資料同步 GitHub，Apps Script 版同步，LINE LIFF 規劃中</li></ul></article>
 </div></section>
 
 <section class="section sE"><h2>E｜AI 工具與自動化</h2><div class="grid">
