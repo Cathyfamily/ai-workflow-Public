@@ -1,39 +1,118 @@
-/* 注音與聲調：鎖死在漢字右側，聲調固定在注音右邊置中 */
-.w {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  margin-right: 0.48em;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.bpmf {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  margin-left: 0.14em;
-  font-size: 0.48em;
-  line-height: 1;
-  color: #444;
-  user-select: none;
-  flex-shrink: 0;
-}
-.sy {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1.05;
-  /* 每個注音符號自動直排，不會再被瀏覽器擠橫或把聲調推到下面 */
-  width: 1em;
-  word-break: break-all;
-}
-.tn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: center;
-  margin-left: 0.08em;
-  font-weight: 600;
-  line-height: 1;
-}
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港迪士尼三天兩夜</title>
+  <style>
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #f6f6f3;
+      color: #222;
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 2.3;
+      letter-spacing: 0.06em;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    header, .card {
+      background: #fff;
+      color: #111;
+      border: 1px solid #e2e2e2;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 1.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 1.4rem;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .toggle-btn {
+      padding: 8px 16px;
+      border: 1px solid #bdbdbd;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* 注音與聲調：鎖死在漢字右側，聲調固定在注音右邊置中 */
+    .w {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      margin-right: 0.48em;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .bpmf {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      margin-left: 0.14em;
+      font-size: 0.48em;
+      line-height: 1;
+      color: #444;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .sy {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      width: 1em;
+      word-break: break-all;
+    }
+    .tn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      margin-left: 0.08em;
+      font-weight: 600;
+      line-height: 1;
+    }
+    body.hide-zhuyin .bpmf {
+      display: none;
+    }
+    body.hide-zhuyin .w {
+      margin-right: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        <span class="w">香<span class="bpmf"><span class="sy">ㄒㄧㄤ</span></span></span>
+        <span class="w">港<span class="bpmf"><span class="sy">ㄍㄤ</span><span class="tn">ˇ</span></span></span>
+        <span class="w">迪<span class="bpmf"><span class="sy">ㄉㄧ</span><span class="tn">ˊ</span></span></span>
+        <span class="w">士<span class="bpmf"><span class="sy">ㄕ</span><span class="tn">ˋ</span></span></span>
+        <span class="w">尼<span class="bpmf"><span class="sy">ㄋㄧ</span><span class="tn">ˊ</span></span></span>
+      </h1>
+      <button class="toggle-btn" onclick="document.body.classList.toggle('hide-zhuyin')">
+        顯示／隱藏注音
+      </button>
+    </header>
+  </div>
+</body>
+</html>
